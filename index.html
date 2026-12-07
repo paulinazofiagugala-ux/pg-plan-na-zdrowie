@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PG · Plan na Zdrowie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@700;800&family=Archivo:wght@700;800&family=Lexend:wght@400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
+<style>
+/* VOICE everyday habit tool, calm and personal
+   IDEA a printed daily programme card from Paulina's brand book: hanging times, day colour as the card's band
+   PICTURE today's schedule with large hanging times, above it the 118-day ribbon coloured white / sage / plum
+   COLOUR cream #F9F6F0 ground, plum #941455 lead, sage #A3B19B support, black ink, white cards
+   TYPE H1 Avenir, H2 Aran, H3 Garet (brand book) with Nunito Sans / Montserrat fallbacks
+   LAYOUT laptop: plum band with day title, ribbon, schedule 2/3 + side column 1/3; phone: stacked, schedule first */
+:root{color-scheme:light dark;--bg:light-dark(#F9F6F0,#1b1217);--ink:light-dark(#111111,#F9F6F0);--card:light-dark(#ffffff,#271a21);--line:light-dark(#e4dccf,#3d2b34);--muted:light-dark(#5b5650,#c3b8b0);--plum:#941455;--plumink:light-dark(#941455,#e489b3);--sage:#A3B19B;--sagebg:light-dark(#e6ebe2,#2f3a2c);--plumbg:light-dark(#f3e1ea,#3b1a2a);--wbg:light-dark(#ffffff,#2d2228);--h1:"PA H1",Avenir,"Avenir Next","Avenir LT Std","Avenir Next LT Pro",Figtree,"Nunito Sans",system-ui,sans-serif;--h2:"PA H2",Aran,Archivo,"Nunito Sans",system-ui,sans-serif;--h3:"PA H3",Garet,Lexend,"Nunito Sans",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",var(--h1);overflow-x:clip}
+@font-face{font-family:"PA H1";font-weight:600 900;src:local("Avenir Next Heavy"),local("AvenirNext-Heavy"),local("Avenir Next Bold"),local("AvenirNext-Bold"),local("Avenir Heavy"),local("Avenir-Heavy"),local("Avenir LT Std 85 Heavy"),local("AvenirLTStd-Heavy"),local("Avenir Next LT Pro Bold"),local("AvenirNextLTPro-Bold")}
+@font-face{font-family:"PA H2";src:local("Aran"),local("Aran Regular"),local("Aran-Regular")}
+@font-face{font-family:"PA H3";font-weight:600 900;src:local("Garet Heavy"),local("Garet-Heavy")}
+@font-face{font-family:"PA H3";font-weight:100 500;src:local("Garet Book"),local("Garet-Book")}
+[hidden]{display:none!important}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1}
+h1{font-family:var(--h1);font-weight:800}h2{font-family:var(--h2);font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:.02em}h3{font-family:var(--h3);font-weight:600;font-size:17px;letter-spacing:0}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+.muted{color:var(--muted)}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:700}
+.btn.p{background:var(--plum);border-color:var(--plum);color:#fff}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.cell:focus-visible,.chk:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+input,select{min-height:44px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-family:var(--h3);font-weight:700;font-size:13px;white-space:nowrap}
+.tB{background:var(--wbg);color:var(--ink);border:1.5px solid var(--ink)}.tZ{background:var(--sage);color:#111;border:1.5px solid var(--sage)}.tC{background:var(--plum);color:#fff;border:1.5px solid var(--plum)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--plum);color:#fff}
+.brand{font-family:var(--h3);font-weight:600;font-size:14px;opacity:.9}
+.top h1{font-size:clamp(32px,5vw,48px);margin-top:4px}
+.sub{font-size:16px;opacity:.92;margin-top:6px}
+.dnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.dnav .btn{border-color:#fff;color:#fff}
+.dnav .btn.on{background:#fff;color:var(--plum)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+.tabs a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-family:var(--h3);font-weight:600;font-size:15px}
+.tabs a.on{background:var(--ink);color:var(--bg)}
+</style>
+<header class="top">
+  <div class="wrap meta"><span>PG · Paulina Gugała</span><span class="mid">Plan na Zdrowie</span><span class="r">cellRESET 7.12.2026 – 3.04.2027</span></div>
+  <div class="wrap"><div class="hero">
+    <div class="logo" aria-label="PG – Paulina Gugała, Plan na Zdrowie"><span class="mono" aria-hidden="true">P<span>G</span></span><span class="lname">Paulina Gugała</span><span class="ltag">Plan na Zdrowie</span></div>
+    <div class="day">
+      <div class="eb" id="hSub">Faza 1 · oczyszczanie</div>
+      <h1 id="hTitle">Dzień 1 z 28</h1>
+      <div class="dnav">
+        <button class="btn" id="prevD" aria-label="Poprzedni dzień">‹</button>
+        <button class="btn" id="todayD">Dziś</button>
+        <button class="btn" id="nextD" aria-label="Następny dzień">›</button>
+      </div>
+    </div>
+    <div class="shapes" aria-hidden="true">
+      <svg id="heroArt" class="B" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="gBlob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0a3c6"/><stop offset="1" stop-color="#c2457f" stop-opacity=".9"/></linearGradient>
+          <linearGradient id="gSage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3dccd"/><stop offset="1" stop-color="#A3B19B"/></linearGradient>
+          <linearGradient id="gWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity=".55"/></linearGradient>
+          <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c3da"/><stop offset="1" stop-color="#d9609a"/></linearGradient>
+          <radialGradient id="gDot" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity=".08"/></radialGradient>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="10"/><feOffset dy="10"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <clipPath id="archClip"><path d="M110 260V128a72 72 0 0 1 144 0v132z"/></clipPath>
+        </defs>
+        <path class="blob" filter="url(#soft)" d="M292 0H400V214C362 220 330 196 334 158C338 122 368 112 356 78C344 44 300 46 290 22C287 12 288 4 292 0Z"/>
+        <path class="arch" filter="url(#soft)" d="M110 260V128a72 72 0 0 1 144 0v132z"/>
+        <circle class="dot" filter="url(#soft)" cx="110" cy="196" r="58"/>
+        <circle class="sm" filter="url(#soft)" cx="322" cy="214" r="30"/>
+      </svg>
+    </div>
+  </div></div>
+</header>
+<nav class="tabs" aria-label="Widoki">
+  <div class="wrap">
+    <a href="#dzis" data-v="dzis">Plan dnia</a>
+    <a href="#kalendarz" data-v="kalendarz">Kalendarz</a>
+    <a href="#przepisy" data-v="przepisy">Przepisy</a>
+    <a href="#zakupy" data-v="zakupy">Zakupy</a>
+    <a href="#postepy" data-v="postepy">Postępy</a>
+    <a href="#ustawienia" data-v="ustawienia">Ustawienia i przypomnienia</a>
+  </div>
+</nav>
+
+<style>
+.view{display:none;padding-top:20px;padding-bottom:48px}.view.on{display:block}
+.ribbon{display:grid;gap:8px;margin-bottom:22px}
+.rrow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center}
+.rlab{font-family:var(--h3);font-weight:600;font-size:13px;color:var(--muted)}
+.cells{display:grid;gap:3px}
+.cells.p1{grid-template-columns:repeat(28,minmax(0,1fr))}.cells.p2{grid-template-columns:repeat(30,minmax(0,1fr))}
+.cell{color:var(--ink);height:22px;border-radius:4px;border:1.5px solid transparent;cursor:pointer;padding:0;position:relative}
+.cell.B{background:var(--wbg);border-color:color-mix(in srgb,var(--ink) 45%,transparent)}.cell.Z{background:var(--sage)}.cell.C{background:var(--plum)}
+.cell.done::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--ink);opacity:.75}
+.cell.C.done::after{background:#fff}
+.cell.ok::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;border-radius:0;background:none;opacity:1;font-weight:800;font-size:13px;line-height:1;color:var(--ink)}
+.cell.C.ok::after{color:#fff}
+.okbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
+.okbtn{min-height:44px;padding:0 16px;border-radius:999px;border:2px dashed var(--plum);background:transparent;color:var(--plumink);font-weight:800;cursor:pointer}
+.okbtn.on{background:var(--plum);border-style:solid;color:#fff}
+.score{font-family:var(--h3);font-weight:600;font-size:14px}
+.cell.sel{outline:3px solid var(--ink);outline-offset:1px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.rrow{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.dayband{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.rules{color:var(--muted);margin:6px 0 14px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tm{font-family:var(--h1);font-weight:800;font-size:28px;line-height:1;white-space:nowrap}
+.tl h3{margin-bottom:4px}
+.tl p{margin:2px 0}
+.lab{font-family:var(--h3);font-weight:600;font-size:13px;color:var(--plumink)}
+.chk{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;font-weight:800}
+.chk.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.li-tr .tm{color:var(--plumink)}
+.side{display:grid;gap:16px}
+.glasses{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gl{color:var(--ink);width:30px;height:40px;border:2px solid var(--sage);border-radius:4px 4px 10px 10px;background:transparent;cursor:pointer;padding:0}
+.gl.on{background:linear-gradient(to top,var(--sage) 80%,transparent 80%)}
+.sug a{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.sug a:first-of-type{border-top:0}
+.note{background:var(--plumbg);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kc{display:flex;gap:16px;align-items:center;margin:10px 0 4px}
+.kc svg{width:104px;height:104px;flex:none}
+.mac{margin-top:8px;font-size:14px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%}
+.fl2{list-style:none;margin:6px 0 0;padding:0;font-size:15px}
+.fl2 li{display:flex;gap:8px;align-items:center;border-top:1px dashed var(--line);padding:2px 0}.fl2 li span{flex:1;min-width:0}
+.xf{display:grid;gap:8px;margin-top:10px}.xf input{width:100%}.xf .row input{width:auto}
+.pick{margin-top:8px}.pick select{flex:1;max-width:100%;min-width:0}.pick a{color:var(--plumink);font-weight:700;font-size:14px}
+.addf{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px dashed var(--plumink);background:transparent;color:var(--plumink);font-weight:700;cursor:pointer}
+dialog#fd{width:min(560px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:18px}
+dialog#fd::backdrop{background:rgba(0,0,0,.45)}
+.fdh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fres{display:grid;gap:2px;max-height:40vh;overflow:auto;margin-top:8px}
+.fr{display:flex;justify-content:space-between;gap:10px;text-align:left;min-height:44px;padding:6px 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;font:inherit;align-items:center}
+.fr:hover,.fr:focus-visible{background:var(--sagebg)}
+.fr small{color:var(--muted);display:block;font-size:13px}
+.fpick{background:var(--sagebg);border-radius:12px;padding:12px;margin-top:10px;display:grid;gap:8px}
+#fd textarea{font:15px/1.45 "Nunito Sans",sans-serif;min-height:90px;margin-top:8px}
+.ownf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.ownf label{display:grid;gap:4px;font-size:14px;color:var(--muted)}.ownf .full{grid-column:1/-1}.ownf input{width:100%}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.shi{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.shi:first-of-type{border-top:0}
+.shi input{width:22px;height:22px;min-height:auto;accent-color:var(--plum);flex:none}
+.shi span{flex:1;min-width:0}.shi small{display:block;color:var(--muted);font-size:13px}
+.shi.done span{text-decoration:line-through;color:var(--muted)}
+.kw{display:grid;grid-template-columns:8em minmax(0,1fr) 6em;gap:10px;align-items:center;padding:4px 0;font-size:14px}.kw b{text-align:right}
+@media(max-width:600px){.tl li{grid-template-columns:4em minmax(0,1fr) auto;gap:10px}.tm{font-size:22px}}
+</style>
+<main>
+<section class="view wrap" id="v-dzis" aria-label="Plan dnia">
+  <div class="ribbon" id="ribbon"></div>
+  <div class="grid">
+    <div class="card">
+      <div class="dayband"><span class="pill" id="dType">Dzień biały</span><span class="muted" id="dDate"></span></div>
+      <div class="okbar"><button class="okbtn" id="okBtn" aria-pressed="false">Odhacz dzień jako udany</button><span class="score muted" id="score"></span></div>
+      <div class="note" id="dNote" hidden></div>
+      <p class="rules" id="dRules"></p>
+      <ol class="tl" id="tl"></ol>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h3>Kalorie</h3><span class="pill tB" id="mealCnt" style="border:1px solid var(--line)"></span></div>
+        <div class="kc"><svg id="kRing" viewBox="0 0 120 120" aria-hidden="true"></svg><div><div class="big" id="kEat">0</div><div class="muted" id="kLeft"></div></div></div>
+        <div id="kMac"></div>
+        <div id="kExtra"></div>
+      </div>
+      <div class="card">
+        <h3>Woda</h3>
+        <p class="muted" id="wInfo" style="margin:4px 0 0"></p>
+        <div class="glasses" id="glasses"></div>
+      </div>
+      <div class="card">
+        <h3>Trening</h3>
+        <p id="trName" style="margin:6px 0 10px;font-weight:700"></p>
+        <div class="row"><label for="trTime" class="muted">Godzina tego dnia</label><input type="time" id="trTime"><button class="btn" id="trReset">Domyślna</button></div>
+        <h4 class="lab" style="margin:16px 0 0">Twoje treningi tego dnia</h4>
+        <ul class="fl2" id="xList"></ul>
+        <form id="xF" class="xf">
+          <input id="xN" list="xSug" maxlength="80" placeholder="Np. spacer, basen, Pilates" aria-label="Nazwa treningu" required>
+          <datalist id="xSug"><option value="Bieg · Garmin"><option value="Spacer"><option value="Siłownia"><option value="BODYBALANCE"><option value="LES MILLS CORE"><option value="BODYPUMP"><option value="Joga"><option value="Pilates"><option value="Rower"><option value="Basen"><option value="Rozciąganie"></datalist>
+          <div class="row"><input type="time" id="xT" value="18:00" aria-label="Godzina"><input type="number" id="xM" min="5" max="300" step="5" value="45" inputmode="numeric" aria-label="Czas w minutach" style="width:5.5em"><span class="muted">min</span></div>
+          <button class="btn" type="submit">+ Dodaj trening</button>
+        </form>
+      </div>
+      <div class="card sug">
+        <h3 style="margin-bottom:6px">Przepisy na dziś</h3>
+        <div id="sug"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .hd{font-family:var(--h3);font-weight:600;font-size:13px;color:var(--muted);text-align:center}
+.cd{color:var(--ink);font:inherit;border-radius:10px;padding:6px 8px;min-height:72px;cursor:pointer;border:1.5px solid transparent;text-align:left;display:flex;flex-direction:column;gap:2px}
+.cd.B{background:var(--wbg);border-color:var(--line)}.cd.Z{background:var(--sage);color:#111}.cd.C{background:var(--plum);color:#fff}
+.cd .n{font-weight:800;font-size:17px}.cd .t{font-size:13px;line-height:1.2}
+.cd.sel{outline:3px solid var(--ink);outline-offset:1px}
+.cd.done .n::after{content:" •"}
+.cd.ok .n::after{content:" ✓"}
+.tk{font-size:12px;font-weight:800;line-height:1.2}.tk .s{display:none}
+.cal.mode .cd{cursor:copy}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px var(--line),0 8px 20px -14px rgba(92,11,51,.4);margin-top:4px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-family:var(--h3);font-weight:600;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--gPlum,var(--plum));color:#fff;box-shadow:0 8px 18px -8px rgba(148,20,85,.7)}
+@media(max-width:600px){.tk .l{display:none}.tk .s{display:inline}.seg button{padding:0 12px;font-size:13px}}
+.mh{grid-column:1/-1;margin:14px 0 2px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+@media(max-width:600px){.cd{min-height:52px;padding:4px}.cd .t{display:none}.cal{gap:4px}}
+</style>
+<section class="view wrap" id="v-kalendarz" aria-label="Kalendarz">
+  <h2>Kalendarz programu</h2>
+  <div class="legend"><span class="pill tB">Dzień biały</span><span class="pill tZ">Dzień zielony</span><span class="pill tC">Dzień czerwony</span><span class="muted">✓ dzień udany · T✓ trening zrobiony · • wszystkie posiłki odhaczone</span></div>
+  <div class="seg" role="group" aria-label="Co robi kliknięcie w dzień"><button type="button" data-cm="open" class="on" aria-pressed="true">Otwórz dzień</button><button type="button" data-cm="ok" aria-pressed="false">Odhacz dzień udany</button><button type="button" data-cm="t" aria-pressed="false">Odhacz trening</button></div>
+  <p class="muted" id="cmSum" style="margin:10px 0 14px"></p>
+  <div class="cal" id="cal"></div>
+</section>
+
+<style>
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{color:var(--ink);min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rc .band{height:8px}
+.rc .in{padding:14px 16px}
+.rc ul,.rc ol{margin:6px 0 10px;padding-left:20px}
+.rc .cr{background:var(--sagebg);border-radius:10px;padding:8px 10px;font-size:15px}
+.rc.hl{outline:3px solid var(--plum)}
+.rform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.rform label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.rform .full{grid-column:1/-1}
+.rform textarea{font:15px/1.45 "Nunito Sans",sans-serif;min-height:90px}
+.rform input,.rform select{width:100%}
+.mini{min-height:36px;padding:0 12px;font-size:14px}
+@media(max-width:600px){.rform{grid-template-columns:1fr}}
+</style>
+<section class="view wrap" id="v-przepisy" aria-label="Przepisy">
+  <h2>Przepisy</h2>
+  <p class="muted" style="margin:4px 0 0">Podzielone według typu dnia. Zmiany pod CellReset w zielonej ramce.</p>
+  <div class="chips" id="chips"></div>
+  <input type="search" id="rq" placeholder="Szukaj: łosoś, tofu, jajka…" aria-label="Szukaj przepisu" style="width:min(100%,420px);margin-bottom:16px">
+  <div class="row" style="margin-bottom:16px"><button class="btn p" id="addR">Dodaj własny przepis</button></div>
+  <form class="card rform" id="rform" hidden>
+    <h3 class="full" id="rfTitle">Nowy przepis</h3>
+    <label class="full">Wklej przepis z innej aplikacji<textarea id="f_raw" placeholder="Skopiuj cały przepis – nazwę, składniki i kroki – i wklej tutaj"></textarea></label>
+    <label class="full" id="imgWrap" hidden>albo dodaj zrzut ekranu przepisu<input type="file" id="f_img" accept="image/*"></label>
+    <div class="full row" id="aiRow" hidden><button class="btn" type="button" id="f_ai">Uporządkuj z Claude</button><span class="muted" id="f_st">Claude podzieli przepis na składniki i kroki i dopasuje go do typu dnia.</span></div>
+    <label>Nazwa<input id="f_n" required maxlength="90"></label>
+    <label>Typ dnia<select id="f_c"><option value="B">Dni białe</option><option value="base">Podstawy dnia zielonego</option><option value="Z1">Dni zielone – faza 1</option><option value="Z2">Stabilizacja – dni zielone</option><option value="C" selected>Dni czerwone</option></select></label>
+    <label>Czas i porcje<input id="f_m" maxlength="60" placeholder="ok. 20 min · 1 porcja"></label>
+    <label>Link do źródła (opcjonalnie)<input id="f_u" type="url" placeholder="https://…"></label>
+    <label class="full">Składniki – jeden w linii<textarea id="f_i"></textarea></label>
+    <label class="full">Przygotowanie – jeden krok w linii<textarea id="f_s"></textarea></label>
+    <label class="full">Zmiany pod CellReset (opcjonalnie)<input id="f_x" maxlength="200"></label>
+    <input type="hidden" id="f_id">
+    <div class="full row"><button class="btn p" type="submit">Zapisz przepis</button><button class="btn" type="button" id="f_cancel">Anuluj</button></div>
+  </form>
+  <div class="rgrid" id="rgrid"></div>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.form input{width:100%}
+.fig{position:relative;height:240px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px;font:13px "Nunito Sans",sans-serif;fill:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-family:var(--h3);font-weight:600;font-size:13px;color:var(--muted)}
+.del{border:0;background:transparent;cursor:pointer;color:var(--muted);min-height:32px}
+.big{font-family:var(--h1);font-weight:800;font-size:clamp(32px,5vw,44px);line-height:1}
+</style>
+
+<section class="view wrap" id="v-zakupy" aria-label="Lista zakupów">
+  <h2>Lista zakupów</h2>
+  <p class="muted" style="margin:4px 0 16px">Wybierz zakres. Lista do sprawdzenia tworzy się sama z dań wybranych w Planie dnia („Co zjem”) i z podstaw programu na te dni. Odznacz to, co masz w domu, i przenieś resztę na listę.</p>
+  <div class="card" style="margin-bottom:20px">
+    <div class="row" style="align-items:end"><label class="fl" style="flex:1;min-width:220px">Zakres<select id="shR"></select></label><label class="fl" id="shDW" hidden>Dzień<input type="date" id="shD"></label></div>
+    <p class="muted" id="shRI" style="margin:10px 0 0"></p>
+    <div class="shgrid" id="shP" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:12px"><button class="btn p" id="shAddP" type="button">Przenieś zaznaczone na listę</button><span class="muted" id="shPM"></span></div>
+  </div>
+  <h3 style="margin-bottom:10px">Moja lista</h3>
+  <form class="row" id="shF"><input id="shI" placeholder="Dopisz produkt, np. pierś z indyka 600 g" maxlength="120" aria-label="Produkt" style="flex:1;min-width:200px"><button class="btn p" type="submit">Dodaj</button></form>
+  <div class="row" style="margin:12px 0 16px"><button class="btn" id="shCopy">Kopiuj listę</button><button class="btn" id="shClr">Usuń kupione</button><span class="muted" id="shMsg"></span></div>
+  <div class="shgrid" id="shL"></div>
+</section>
+<section class="view wrap" id="v-postepy" aria-label="Postępy">
+  <h2>Postępy</h2>
+  <p class="muted" style="margin:4px 0 16px">Pomiar raz w tygodniu, w poniedziałek rano: na czczo, po toalecie, tym samym centymetrem.</p>
+  <div class="pgrid">
+    <form class="card" id="mf">
+      <h3 style="margin-bottom:10px">Nowy pomiar</h3>
+      <div class="form">
+        <label>Data<input type="date" id="m_d" required></label>
+        <label>Waga, kg<input type="number" step="0.1" min="30" max="200" id="m_kg" inputmode="decimal"></label>
+        <label>Biust, cm<input type="number" step="0.5" id="m_bu" inputmode="decimal"></label>
+        <label>Talia, cm<input type="number" step="0.5" id="m_ta" inputmode="decimal"></label>
+        <label>Brzuch, cm<input type="number" step="0.5" id="m_br" inputmode="decimal"></label>
+        <label>Biodra, cm<input type="number" step="0.5" id="m_bi" inputmode="decimal"></label>
+        <label>Udo, cm<input type="number" step="0.5" id="m_ud" inputmode="decimal"></label>
+        <label>Ramię, cm<input type="number" step="0.5" id="m_ra" inputmode="decimal"></label>
+        <label>Ciśnienie<input type="text" id="m_bp" placeholder="120/80"></label>
+        <label>Samopoczucie<input type="text" id="m_no" maxlength="80"></label>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn p" type="submit">Zapisz pomiar</button><span class="muted" id="mMsg"></span></div>
+    </form>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:end"><div><h3>Waga</h3><div class="big" id="kgNow">–</div></div><div class="muted" id="kgDelta"></div></div>
+      <div class="fig" id="kgFig"><svg id="kgSvg" role="img" aria-label="Wykres wagi"></svg></div>
+    </div>
+  </div>
+  <div class="card scroll" style="margin-top:16px"><table id="mt"></table></div>
+  <div class="card" style="margin-top:16px"><h3 style="margin-bottom:8px">Kalorie – ostatnie 7 dni</h3><div id="kWeek"></div></div>
+</section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
+.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.times label,.fl{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.radio{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.radio input{min-height:auto;width:22px;height:22px;margin-top:2px;accent-color:var(--plum)}
+.tg{display:flex;gap:10px;align-items:center;min-height:40px}
+.tg input{min-height:auto;width:22px;height:22px;accent-color:var(--plum)}
+textarea{width:100%;min-height:120px;font:13px/1.4 monospace;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px}
+.warn{background:var(--plumbg);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px}
+ol.steps{padding-left:20px;margin:8px 0 0}
+</style>
+<section class="view wrap" id="v-ustawienia" aria-label="Ustawienia">
+  <h2>Ustawienia i przypomnienia</h2>
+  <p class="muted" style="margin:4px 0 16px">Zmiany zapisują się od razu i zmieniają plan dnia. Przypomnienia trafiają do kalendarza w telefonie przez plik .ics.</p>
+  <div class="sgrid">
+    <div class="card">
+      <h3>Godziny posiłków</h3>
+      <div class="times" id="mealTimes"></div>
+      <div class="times">
+        <label>Przypomnienie przed posiłkiem<select id="alarm"><option value="0">o czasie</option><option value="10">10 min wcześniej</option><option value="15">15 min wcześniej</option><option value="20">20 min wcześniej</option><option value="30">30 min wcześniej</option></select></label>
+        <label>Domyślna godzina treningu<input type="time" id="trDef"></label>
+      </div>
+      <div class="row" style="margin-top:10px"><span class="muted">Szybki wybór treningu:</span><button class="btn" data-tp="06:30">6:30</button><button class="btn" data-tp="17:30">17:30</button><button class="btn" data-tp="19:30">19:30</button></div>
+    </div>
+    <div class="card">
+      <h3>Dawki suplementów</h3>
+      <label class="radio"><input type="radio" name="mode" value="label"><span><b>Według etykiet</b><br><span class="muted">Activize 1 miarka rano, Basics 1 saszetka, Amino 3 kapsułki rano, Restorate 3 miarki wieczorem, Herbaslim przed każdym posiłkiem.</span></span></label>
+      <label class="radio"><input type="radio" name="mode" value="program"><span><b>Według programu cellRESET</b><br><span class="muted">Activize 3 miarki przed każdym posiłkiem, Restorate 2 miarki po każdym posiłku, Amino 9–12 kapsułek dziennie.</span></span></label>
+      <div class="warn" id="modeWarn" hidden>Program przekracza zalecenia z etykiet: Activize 12× porcji (witamina B6 na górnym limicie, kwas foliowy i niacyna powyżej), Restorate prawie 3× (cynk i magnez powyżej limitów). Skonsultuj z lekarzem.</div>
+    </div>
+    <div class="card">
+      <h3>Przypomnienia w kalendarzu telefonu</h3>
+      <div class="fl" style="margin-top:10px">Zakres<select id="icsRange"><option value="week">najbliższe 7 dni</option><option value="p1">do końca fazy 1 (3.01.2027)</option><option value="all" selected>cały program (do 3.04.2027)</option></select></div>
+      <div style="margin-top:8px">
+        <label class="tg"><input type="checkbox" id="i_meal" checked>Posiłki z suplementami</label>
+        <label class="tg"><input type="checkbox" id="i_tr" checked>Treningi</label>
+        <label class="tg"><input type="checkbox" id="i_eve" checked>Wieczorem: Restorate i siemię na jutro</label>
+        <label class="tg"><input type="checkbox" id="i_mea" checked>Pomiar w poniedziałek 7:30</label>
+      </div>
+      <div class="row" style="margin-top:10px"><button class="btn p" id="icsBtn">Pobierz plik do kalendarza</button><button class="btn" id="icsCopy">Kopiuj tekst</button></div>
+      <p class="muted" id="icsMsg" style="margin:8px 0 0"></p>
+      <ol class="steps muted">
+        <li>W Kalendarzu Google lub iPhone utwórz osobny kalendarz „CellReset”.</li>
+        <li>Zaimportuj do niego pobrany plik (Google: Ustawienia → Importuj; iPhone: otwórz plik → Dodaj wszystkie).</li>
+        <li>Po zmianie godzin: usuń kalendarz „CellReset”, pobierz plik ponownie i zaimportuj.</li>
+      </ol>
+      <textarea id="icsTxt" hidden aria-label="Tekst kalendarza"></textarea>
+    </div>
+    <div class="card">
+      <h3>Czcionki marki</h3>
+      <p class="muted" style="margin:6px 0 8px;font-size:14px">Na komputerze z zainstalowanymi czcionkami aplikacja używa ich sama. Na telefonie wgraj pliki .ttf lub .otf – zapiszą się na tym urządzeniu.</p>
+      <label class="fl">H1 – Avenir<input type="file" id="fo_h1" accept=".ttf,.otf,.woff,.woff2"></label>
+      <label class="fl" style="margin-top:6px">H2 – Aran<input type="file" id="fo_h2" accept=".ttf,.otf,.woff,.woff2"></label>
+      <label class="fl" style="margin-top:6px">H3 – Garet<input type="file" id="fo_h3" accept=".ttf,.otf,.woff,.woff2"></label>
+      <div class="row" style="margin-top:8px"><button class="btn mini" id="foClr" type="button">Usuń wgrane</button><span class="muted" id="foSt"></span></div>
+    </div>
+    <div class="card">
+      <h3>Licznik kalorii</h3>
+      <label class="fl" style="margin-top:10px">Dzienny cel, kcal<input type="number" id="kGoal" min="0" max="5000" step="10" inputmode="numeric" placeholder="bez celu"></label>
+      <p class="muted" style="margin:8px 0 0;font-size:14px">Zostaw puste, jeśli chcesz tylko liczyć. Cel najlepiej ustalić z lekarzem lub dietetykiem. Wartości w bazie są orientacyjne.</p>
+    </div>
+    <div class="card">
+      <h3>Dane</h3>
+      <p class="muted" id="syncInfo" style="margin:6px 0 10px">Zapis na tym urządzeniu.</p>
+      <button class="btn" id="resetBtn">Wyczyść odhaczenia, licznik i pomiary</button>
+      <p class="muted" id="resetMsg" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+</section>
+</main>
+<dialog id="fd" aria-labelledby="fdT">
+  <form method="dialog" class="fdh"><h3 id="fdT">Dodaj do licznika</h3><button class="del" value="x" aria-label="Zamknij" style="font-size:20px">✕</button></form>
+  <div class="row" style="margin:6px 0 0"><label class="muted" for="fdSlot">Posiłek</label><select id="fdSlot"></select><span class="muted" id="fdDay" style="font-size:14px"></span></div>
+  <div class="chips"><button class="chip on" data-ft="db" type="button">Baza produktów</button><button class="chip" data-ft="ai" type="button">Opisz lub zdjęcie</button><button class="chip" data-ft="own" type="button">Własny produkt</button></div>
+  <div id="ft-db">
+    <input type="search" id="fq" placeholder="Szukaj: kurczak, szpinak, oliwa…" aria-label="Szukaj produktu" style="width:100%">
+    <div class="fpick" id="fpick" hidden><b id="fpN"></b><div class="row"><input type="number" id="fpQ" inputmode="decimal" min="0" step="any" style="width:7em" aria-label="Ilość"><select id="fpU" aria-label="Jednostka"></select><span id="fpK"></span></div><div class="row"><button class="btn p" id="fpAdd" type="button">Dodaj</button><button class="btn" id="fpX" type="button">Inny produkt</button></div></div>
+    <div class="fres" id="fres"></div>
+    <p class="muted" style="font-size:13px;margin:8px 0 0">Wartości orientacyjne na 100 g produktu surowego, z tabel wartości odżywczych.</p>
+  </div>
+  <div id="ft-ai" hidden>
+    <textarea id="fa" placeholder="np. 200 g pieczonego łososia, 2 łyżki oliwy, miska rukoli" aria-label="Opis posiłku"></textarea>
+    <label class="fl" id="faImgW" hidden style="margin-top:8px">albo zdjęcie talerza<input type="file" id="faImg" accept="image/*"></label>
+    <div class="row" style="margin-top:8px"><button class="btn p" id="faGo" type="button">Policz z Claude</button><span class="muted" id="faSt"></span></div>
+    <div id="faRes"></div>
+  </div>
+  <div id="ft-own" hidden>
+    <div class="ownf">
+      <label class="full">Nazwa<input id="on_n" maxlength="60"></label>
+      <label>kcal na 100 g<input type="number" id="on_k" min="0" step="any" inputmode="decimal"></label>
+      <label>Białko, g / 100 g<input type="number" id="on_p" min="0" step="any" inputmode="decimal"></label>
+      <label>Tłuszcze, g / 100 g<input type="number" id="on_f" min="0" step="any" inputmode="decimal"></label>
+      <label>Węglowodany, g / 100 g<input type="number" id="on_c" min="0" step="any" inputmode="decimal"></label>
+      <label class="full">Zjedzona ilość, g<input type="number" id="on_g" min="0" step="any" inputmode="decimal" value="100"></label>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn p" id="onAdd" type="button">Zapisz produkt i dodaj</button><span class="muted" id="onSt"></span></div>
+  </div>
+</dialog>
+
+<style>
+/* PG – luxe theme: soft plum/sage gradients, layered depth, frosted glass, rounded surfaces (brand: Avenir / Aran / Garet, PG monogram in a didone serif) */
+:root{--bg:light-dark(#F9F6F0,#140b10);--card:light-dark(rgba(255,255,255,.86),rgba(40,26,34,.78));--cardb:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.07));--line:light-dark(rgba(17,17,17,.08),rgba(249,246,240,.1));--muted:light-dark(#6b645d,#c3b8b0);
+  --sh:0 1px 1px rgba(40,10,25,.04),0 10px 24px -8px rgba(92,11,51,.14),0 30px 60px -30px rgba(92,11,51,.18);--sh2:0 2px 6px rgba(40,10,25,.06),0 18px 40px -12px rgba(92,11,51,.22);
+  --gPlum:linear-gradient(160deg,#c2457f 0%,#941455 45%,#5c0b33 100%);--gSage:linear-gradient(180deg,#c3cdbb,#A3B19B);--serif:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;--r:22px}
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70vmax 55vmax at 105% -10%,light-dark(rgba(194,69,127,.16),rgba(194,69,127,.22)),transparent 62%),radial-gradient(60vmax 50vmax at -15% 35%,light-dark(rgba(163,177,155,.30),rgba(163,177,155,.12)),transparent 60%),radial-gradient(50vmax 40vmax at 60% 110%,light-dark(rgba(240,163,198,.18),rgba(148,20,85,.18)),transparent 60%)}
+.top{background:transparent;color:var(--ink)}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;padding-top:16px;padding-bottom:12px;font-family:var(--h3);font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--plumink)}
+.meta .r{text-align:right}
+.hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1fr);min-height:220px;border-radius:30px;overflow:hidden;color:#fff;background:radial-gradient(120% 160% at 0% 0%,#c2457f 0%,#941455 42%,#4d0a2b 100%);box-shadow:0 40px 80px -36px rgba(92,11,51,.65),0 12px 24px -12px rgba(92,11,51,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 38%),radial-gradient(60% 90% at 85% 20%,rgba(240,163,198,.35),transparent 70%)}
+.hero>div{padding:26px 28px}
+.hero>div+div{border-left:1px solid rgba(255,255,255,.14)}
+.logo{display:flex;flex-direction:column;justify-content:center}
+.mono{font-family:var(--serif);font-weight:500;font-size:88px;line-height:.8;letter-spacing:-.02em;background:linear-gradient(180deg,#fff 30%,#f6c3da);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 10px 30px rgba(0,0,0,.18)}
+.mono span{margin-left:-.16em}
+.lname{font-family:var(--serif);font-weight:500;font-size:20px;text-transform:uppercase;letter-spacing:.05em;margin-top:14px}
+.ltag{font-family:var(--h3);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-top:2px}
+.day{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.eb{font-family:var(--h3);font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.top h1{font-size:clamp(36px,4.8vw,58px);color:#fff;margin:0;line-height:1;letter-spacing:-.03em;text-shadow:0 8px 30px rgba(0,0,0,.18)}
+.dnav{display:flex;gap:8px;justify-content:flex-start}
+.dnav .btn{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 6px 16px -8px rgba(0,0,0,.4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);min-width:46px}
+.dnav .btn:hover{background:rgba(255,255,255,.24)}
+.shapes{padding:0!important;position:relative;min-height:190px}
+.shapes svg{position:absolute;inset:0;width:100%;height:100%}
+.blob{fill:url(#gBlob)}.dot{fill:url(#gDot);stroke:rgba(255,255,255,.45);stroke-width:1}.sm{fill:url(#gSage)}
+.arch{fill:url(#gWhite)}#heroArt.Z .arch{fill:url(#gSage)}#heroArt.C .arch{fill:url(#gPink)}
+.tabs{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border-bottom:1px solid var(--line);margin-top:18px}
+.tabs .wrap{gap:4px;padding-top:10px;padding-bottom:10px}
+.tabs a{border-radius:999px;min-height:42px;padding:0 18px;font-size:14.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);transition:background .2s,color .2s}
+.tabs a:hover{color:var(--ink);background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.06))}
+.tabs a.on{color:#fff;background:var(--gPlum);box-shadow:0 8px 18px -8px rgba(148,20,85,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.card,.rc{border-radius:var(--r);border:1px solid var(--cardb);background:var(--card);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);box-shadow:var(--sh)}
+.rc{transition:transform .25s,box-shadow .25s}.rc:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.rc .band{height:6px}
+.btn,.okbtn,.addf,.chip{border-radius:999px;font-family:var(--h3);font-weight:600;letter-spacing:0;text-transform:none;font-size:14.5px;transition:transform .15s,box-shadow .2s,background .2s}
+.btn{border:0;background:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.08));box-shadow:inset 0 0 0 1px var(--line),0 1px 2px rgba(40,10,25,.06)}
+.btn:hover{box-shadow:inset 0 0 0 1px var(--line),0 6px 16px -8px rgba(92,11,51,.3)}
+.btn:active,.chip:active,.addf:active{transform:scale(.97)}
+.btn.p{background:var(--gPlum);color:#fff;box-shadow:0 10px 22px -10px rgba(148,20,85,.75),inset 0 1px 0 rgba(255,255,255,.28)}
+.okbtn{border:0;background:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.08));color:var(--plumink);box-shadow:inset 0 0 0 1px light-dark(rgba(148,20,85,.3),rgba(228,137,179,.35))}
+.okbtn.on{background:var(--gPlum);color:#fff;box-shadow:0 10px 22px -10px rgba(148,20,85,.75)}
+.addf{border:0;background:var(--plumbg);color:var(--plumink);font-size:13.5px}
+.chip{border:0;background:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.07));box-shadow:inset 0 0 0 1px var(--line)}.chip.on{background:var(--gPlum);color:#fff;box-shadow:0 8px 18px -8px rgba(148,20,85,.7)}
+input,select,textarea{border-radius:12px!important;border:1px solid var(--line)!important;background:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.05))!important;box-shadow:inset 0 1px 2px rgba(40,10,25,.04)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;box-shadow:0 0 0 4px light-dark(rgba(148,20,85,.15),rgba(228,137,179,.25))}
+.pill{border-radius:999px;letter-spacing:0;text-transform:none;font-size:13px;padding:5px 12px;box-shadow:0 2px 6px -2px rgba(40,10,25,.15)}
+.tZ{background:var(--gSage);border-color:transparent}.tC{background:var(--gPlum);border-color:transparent}.tB{border:1px solid var(--line);background:light-dark(#fff,rgba(255,255,255,.08))}
+.lab{letter-spacing:.05em;text-transform:uppercase;font-size:11.5px;font-weight:700}
+.note{border-radius:16px;background:linear-gradient(135deg,light-dark(#f8e6ef,#3b1a2a),light-dark(#f3ece6,#2a1a22))}
+.warn,.fpick,.rc .cr{border-radius:14px}
+h2{color:var(--plumink)}
+.tm{background:linear-gradient(135deg,#d9609a,#941455 55%,#5c0b33);-webkit-background-clip:text;background-clip:text;color:transparent}
+@supports (color:light-dark(#000,#fff)){.tm{background-image:linear-gradient(135deg,light-dark(#d9609a,#f6c3da),light-dark(#941455,#e489b3))}}
+.tl li{border-top-color:var(--line)}
+.chk{border:1.5px solid light-dark(rgba(17,17,17,.25),rgba(249,246,240,.3));background:light-dark(rgba(255,255,255,.8),rgba(255,255,255,.04));box-shadow:0 2px 6px -2px rgba(40,10,25,.12);transition:transform .15s}
+.chk.on{border-color:transparent;background:var(--gPlum);box-shadow:0 8px 18px -8px rgba(148,20,85,.75)}
+.chk:active{transform:scale(.92)}
+.cell{border-radius:6px;box-shadow:0 1px 2px rgba(40,10,25,.08)}
+.cell.B{background:light-dark(#fff,rgba(255,255,255,.1));border-color:var(--line)}.cell.Z{background:var(--gSage)}.cell.C{background:var(--gPlum)}
+.cd{border-radius:16px;box-shadow:0 1px 2px rgba(40,10,25,.06),0 8px 18px -12px rgba(92,11,51,.25)}
+.cd.B{background:light-dark(#fff,rgba(255,255,255,.06))}.cd.Z{background:var(--gSage)}.cd.C{background:var(--gPlum)}
+.gl{border-radius:6px 6px 12px 12px}
+.bar{background:light-dark(rgba(17,17,17,.06),rgba(255,255,255,.08))}.bar i{border-radius:99px;background-image:linear-gradient(90deg,rgba(255,255,255,.35),transparent)}
+dialog#fd{border-radius:26px;border:1px solid var(--cardb);background:light-dark(rgba(255,255,255,.94),rgba(40,26,34,.94));backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 50px 100px -30px rgba(40,10,25,.5)}
+dialog#fd::backdrop{background:rgba(40,10,25,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fr{border-radius:12px}
+.shi input,.tg input,.radio input{accent-color:#941455}
+.view{padding-top:26px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}.hero .day{grid-column:1/-1;grid-row:2;border-left:0!important;border-top:1px solid rgba(255,255,255,.14)}.shapes{min-height:150px}}
+@media(max-width:600px){.meta{grid-template-columns:1fr auto}.meta .mid{display:none}.hero{border-radius:24px}.mono{font-size:62px}.lname{font-size:15px}.hero>div{padding:18px}.shapes{min-height:130px}.tabs a{padding:0 14px}:root{--r:20px}}
+@media (prefers-reduced-motion:reduce){.rc:hover{transform:none}}
+</style>
+<script>
+{
+const START=new Date(2026,11,7),TOTAL=118,P1=28;
+const WHITE=new Set([1,2,3,4,5,6,7,10,12,15,19,22,24,26]);
+const RUN='Bieg · Garmin',GYM='Siłownia · Les Mills',CORE='Core · Les Mills',BB='Body Balance',REST='Odpoczynek',WALK='Spacer, bez sportu';
+const TP1={1:[WALK,WALK,WALK,WALK,WALK,WALK,WALK],2:[GYM,REST,BB,RUN,REST,RUN,CORE],3:[BB,GYM,REST,RUN,REST,RUN,CORE],4:[BB,GYM,REST,RUN,REST,RUN,CORE]};
+const CYC=[[['B',BB],['Z',GYM],['Z',REST],['Z',RUN],['Z',CORE],['C',RUN],['C',REST]],[['Z',GYM],['Z',REST],['Z',CORE],['Z',RUN],['C',REST],['C',RUN],['B',BB]],[['Z',GYM],['C',REST],['Z',CORE],['C',RUN],['B',BB],['Z',RUN],['Z',REST]]];
+const OVR={'2027-03-25':'Z','2027-03-28':'C'};
+const NOTES={'2026-12-07':'START programu. Zrób pomiar wagi i obwodów.','2026-12-13':'Wieczorem przygotuj jogurt i namocz siemię na pierwszy zielony dzień.','2026-12-24':'Wigilia – dzień zielony: ryba i zielone warzywa, bez soli.','2026-12-25':'Boże Narodzenie – dzień biały.','2026-12-26':'Drugi dzień świąt – dzień zielony.','2026-12-31':'Sylwester – dzień zielony.','2027-01-01':'Nowy Rok – dzień biały.','2027-01-03':'Koniec fazy 1. Jutro start stabilizacji.','2027-01-04':'Start stabilizacji: 90 dni.','2027-03-28':'Wielkanoc – dzień czerwony.','2027-03-29':'Poniedziałek Wielkanocny – dzień biały.','2027-04-03':'Ostatni dzień programu. Gratulacje!'};
+const TN={B:'Dzień biały',Z:'Dzień zielony',C:'Dzień czerwony'};
+const MEALS=['Śniadanie','Obiad','Podwieczorek','Kolacja'];
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pk=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const idx=d=>Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-START)/864e5);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>d.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const $=id=>document.getElementById(id);
+function info0(d){const i=idx(d);if(i<0||i>=TOTAL)return null;const wd=(d.getDay()+6)%7;
+  if(i<P1){const n=i+1;return{i,n,phase:1,type:WHITE.has(n)?'B':'Z',train:TP1[Math.floor(i/7)+1][wd],title:'Dzień '+n+' z 28',sub:'Faza 1 · oczyszczanie'}}
+  const n=i-P1+1;const c=CYC[Math.floor((n-1)/7)%3][wd];return{i,n,phase:2,type:OVR[key(d)]||c[0],train:c[1],title:'Stabilizacja: dzień '+n+' z 90',sub:'Faza 2 · stabilizacja'}}
+
+const FF_START=28,FF=['Intro BODYATTACK + BODYATTACK Step 1 · ok. 20 min',null,'Intro BODYBALANCE + BODYBALANCE #110 Flexibility · 30 min','Intro BODYCOMBAT + BODYCOMBAT Step 1 · ok. 25 min',null,null,'BODYBALANCE #111 Strength · 30 min',
+ null,'BODYATTACK #130 lub Low Impact Dance #02 · 30 min','LES MILLS CORE #59 Ab Blast + BODYBALANCE #108 Flexibility · 45 min',null,'BODYCOMBAT #106 · 30 min','BODYBALANCE #107 Strength (krótki) + MEDITATION #08 · ok. 30 min',null,
+ 'BODYATTACK #131 · 30 min','BODYBALANCE #106 Strength · 30 min',null,'BODYBALANCE #109 Flexibility (krótki) + MEDITATION #07 · ok. 25 min',null,'BODYCOMBAT #105 · 30 min',null,
+ 'BODYBALANCE #110 Strength (krótki) + MEDITATION #06 · ok. 25 min',null,'BODYCOMBAT #104 lub LES MILLS THRIVE #05 · 30–45 min',null,'LES MILLS CORE #60 Ab Blast + BODYBALANCE #105 Flexibility · 45 min',null,'BODYATTACK #129 · 30 min'];
+const OM_START=56,OM=[
+ [[0,'BODYBALANCE #111 · 45 min'],[2,'BODYCOMBAT #106 lub LOW IMPACT Cardio #06 · 20–30 min'],[4,'BODYPUMP #136 lub LES MILLS CORE #60 · 30–55 min']],
+ [[0,'LES MILLS SPRINT #42 lub LES MILLS GRIT #55 Cardio · 30 min'],[3,'LES MILLS YOGA #01 Hatha lub LES MILLS PILATES #08 · 55 min'],[4,'BODYCOMBAT #105 lub RPM #108 · 30–55 min']],
+ [[0,'LES MILLS SHAPES #13 Yoga lub STRENGTH DEVELOPMENT #13 · 30–40 min'],[4,'BODYBALANCE #110 · 45 min'],[6,'BODYATTACK #131 lub THE TRIP #44 · 30–40 min']],
+ [[0,'BODYCOMBAT #104 lub LES MILLS DANCE #11 · 30–55 min'],[2,'BODYBALANCE #109 · 45 min'],[4,'BODYPUMP HEAVY #01 lub FUNCTIONAL STRENGTH #02 · 40 min']],
+ [[0,'BODYATTACK #129 lub LOW IMPACT Cardio #05 · 20–30 min'],[3,'BODYCOMBAT #103 lub BODYSTEP #141 · 30–55 min'],[4,'BODYPUMP #135 lub LES MILLS CORE #59 · 30–55 min']],
+ [[0,'BODYCOMBAT #102 lub RPM #107 · 30–55 min'],[4,'BODYATTACK #129 lub LES MILLS GRIT #54 Cardio · 30–55 min'],[6,'LES MILLS YOGA #02 Vinyasa lub LES MILLS PILATES #07 · 55 min']],
+ [[0,'LES MILLS SHAPES #12 Slider lub STRENGTH DEVELOPMENT #14 · 30–55 min'],[2,'BODYBALANCE #108 · 45 min'],[4,'BODYCOMBAT #101 lub LOW IMPACT Kick Boxing #02 · 20–30 min'],[6,'LES MILLS TONE #31 lub LES MILLS SHAPES #11 Yoga · 30–45 min']],
+ [[0,'BODYBALANCE #107 · 45 min'],[2,'BODYCOMBAT #100 lub LES MILLS DANCE #10 · 30–55 min'],[4,'BODYPUMP HEAVY #02 lub FUNCTIONAL STRENGTH #03 · 30–55 min']],
+ [[0,'BODYBALANCE #106 · 45 min'],[3,'BODYATTACK #128 lub LOW IMPACT Cardio #05 · 20–30 min'],[4,'BODYPUMP #132 lub LES MILLS CORE #58 · 30–55 min']],
+ [[0,'LES MILLS YOGA #03 Hatha lub LES MILLS PILATES #06 · 55 min'],[4,'LES MILLS SPRINT #41 lub LES MILLS GRIT #53 Cardio · 30–55 min'],[6,'BODYCOMBAT #99 lub RPM #106 · 30–55 min']],
+ [[0,'BODYBALANCE #102 · 45 min'],[3,'LES MILLS SHAPES #10 Slider lub STRENGTH DEVELOPMENT #15 · 30–55 min'],[4,'BODYATTACK #127 lub BODYSTEP #140 · 30–55 min']]];
+function info(d){const I=info0(d);if(!I)return I;const run=I.train===RUN;
+  const f=I.i-FF_START;if(f>=0&&f<FF.length){const w=FF[f];I.lm=`Fast Fit Challenge, dzień ${f+1}`;I.train=w?w+' · Fast Fit dzień '+(f+1)+(run?' + '+RUN:''):(run?RUN:REST);return I}
+  const o=I.i-OM_START;if(o>=0&&o<OM.length*7){const wk=Math.floor(o/7),e=OM[wk].find(x=>x[0]===o%7);I.lm=`Optimal Mix for Longevity, tydzień ${wk+1}`+(e&&(e[0]===0||e[0]===4)?' (możesz zrobić go też dzień później)':'');
+    I.train=e?e[1]+' · Optimal Mix tydz. '+(wk+1)+(run?' + '+RUN:''):(run?RUN:REST)}
+  return I}
+
+const R=[
+{id:'muf-b',c:'B',n:'Jajeczne muffinki z indykiem – wersja biała',m:'ok. 20 min · 1 porcja · śniadanie',i:['2 jajka (cały dzienny limit)','50 g piersi z indyka, w kostkę','½ łyżeczki papryki słodkiej','pieprz, zioła (szczypiorek, natka)'],s:['Nagrzej piekarnik do 180°C.','Roztrzep jajka z papryką, pieprzem i ziołami.','Dodaj indyka i przelej do silikonowych foremek – bez tłuszczu.','Piecz 15–18 min. Śniadanie w dzień biały jesz na zimno, więc możesz upiec je wieczorem.'],x:'bez szpinaku i bez soli.',u:'egg-muffins-with-turkey-spinach'},
+{id:'herba',c:'B',n:'Herbaslim – herbata mrożona',m:'ok. 10 min',i:['1 torebka Herbaslim','250 ml wody','plasterek cytryny','świeża mięta','lód'],s:['Zaparz w gorącej wodzie i ostudź.','Dodaj cytrynę i miętę, podawaj z lodem.'],x:'baza napoju przed posiłkiem. Zawiera 6% korzenia lukrecji – trzymaj się 4 kubków dziennie.',u:'herbaslim-iced-tea'},
+{id:'jog',c:'base',n:'Zielone śniadanie: jogurt z siemieniem + jajko',m:'z zasad programu · każdy dzień zielony',i:['100–200 ml domowego jogurtu','1 łyżka siemienia lnianego','1 łyżka pestek słonecznika','2 łyżki zimnej wody','1 jajko'],s:['Wieczorem zalej siemię i pestki wodą i zostaw na noc.','Rano wymieszaj z jogurtem.','Ugotuj jajko na miękko lub twardo.'],x:'to jajko liczy się do limitu 2 jajek dziennie.'},
+{id:'jogd',c:'base',n:'Domowy jogurt naturalny',m:'10 min pracy + 8–12 h · ok. 4 porcje',i:['500–600 ml mleka','2–3 łyżki jogurtu naturalnego z żywymi kulturami'],s:['Podgrzej mleko do ok. 42°C.','Wmieszaj zaczyn.','Trzymaj w cieple 8–12 h (piekarnik z lampką, termos).','Wstaw do lodówki; 2–3 łyżki zostaw na następną partię.'],x:'program nie podaje metody – to ogólny sposób.'},
+{id:'kokt',c:'base',n:'Zielony koktajl zamiast porcji warzyw',m:'ok. 5 min',i:['ok. 150 g zielonych warzyw (szpinak, jarmuż, ogórek, natka)','2–3 łyżki oleju','woda','opcjonalnie chlorella, spirulina, moringa'],s:['Zmiksuj warzywa z wodą i olejem.','Wypij przed białkiem.'],x:'zastępuje 150 g warzyw, kolejność bez zmian.'},
+{id:'wrap',c:'Z1',n:'Wrapy sałatowe z kurczakiem',m:'ok. 10 min · 1 porcja',i:['150 g mielonego kurczaka','4–5 liści sałaty','1 pomidor','½ łyżeczki czosnku, pieprz, zioła','2–3 łyżki oliwy'],s:['Podsmaż kurczaka na łyżeczce oliwy z przyprawami.','Wmieszaj pomidora.','Nakładaj na liście sałaty, polej resztą oleju.'],x:'bez sosu sojowego; kurczak 150 g.',u:'lettuce-wraps-with-minced-chicken'},
+{id:'losos',c:'Z1',n:'Grillowany łosoś ze szparagami',m:'ok. 15 min · 1 porcja',i:['200 g łososia','ok. 150 g szparagów (zimą mrożone)','do 6 pomidorków','1 łyżka soku z cytryny, pieprz','2 łyżki ghee lub oliwy'],s:['Rozgrzej grill lub patelnię grillową.','Skrop łososia cytryną, oprósz pieprzem.','Grilluj 5–6 min z każdej strony.','Szparagi i pomidorki podsmaż na ghee 3 min.'],x:'ghee zamiast masła, bez soli, ryba 200 g.',u:'grilled-salmon-with-asparagus-lemon-butter'},
+{id:'muf-z',c:'Z1',n:'Jajeczne muffinki z indykiem i szpinakiem',m:'ok. 20 min · 1 porcja',i:['1 jajko','120–150 g piersi z indyka','ok. 150 g szpinaku','½ łyżeczki papryki, pieprz','2 łyżki oleju'],s:['Nagrzej piekarnik do 180°C.','Roztrzep jajko z przyprawami.','Wmieszaj indyka i szpinak.','Piecz w foremkach 15–18 min, polej olejem.'],x:'1 jajko zamiast 4; bez soli.',u:'egg-muffins-with-turkey-spinach'},
+{id:'tofu-b',c:'Z1',n:'Smażone tofu z brokułami',m:'ok. 12 min · 1 porcja',i:['150 g tofu','ok. 150 g brokuła','1 duży pomidor','czosnek, imbir, pieprz','2–3 łyżki oliwy lub oleju kokosowego'],s:['Podsmaż tofu na łyżce oleju na złoto.','Dodaj brokuły i pomidora, smaż 3 min.','Dopraw, polej resztą oleju.'],x:'bez tamari i migdałów.',u:'tofu-stir-fry-with-broccoli-almonds'},
+{id:'cuk',c:'Z1',n:'Makaron z cukinii z krewetkami i pesto',m:'ok. 10 min · 1 porcja',i:['1 cukinia w spaghetti','1 pomidor','200 g krewetek','pesto: garść bazylii, ząbek czosnku, 2–3 łyżki oliwy'],s:['Zmiksuj pesto.','Ugrilluj krewetki po 2 min z każdej strony.','Wymieszaj cukinię z pesto i pomidorem, połóż krewetki.'],x:'pesto bez parmezanu, orzeszków i soli.',u:'zucchini-noodles-with-pesto-grilled-shrimp'},
+{id:'sal',c:'Z1',n:'Sałatka z grillowanym kurczakiem i oliwą',m:'ok. 10 min · 1 porcja',i:['150 g grillowanego kurczaka','ok. 150 g zielonych warzyw','2–3 łyżki oliwy','cytryna, pieprz'],s:['Wymieszaj warzywa z kurczakiem.','Polej oliwą, skrop cytryną.'],x:'bez awokado i soli.',u:'grilled-chicken-salad-with-avocado-olive-oil'},
+{id:'kalaf',c:'Z2',n:'Ryż kalafiorowy z kurczakiem i sosem czosnkowym',m:'ok. 15 min · 1 porcja',i:['150 g kurczaka','ok. 200 g kalafiora startego na „ryż”','2 ząbki czosnku, sok z ½ cytryny, natka','2–3 łyżki oliwy'],s:['Podsmaż kurczaka na łyżce oliwy.','Kalafior podsmaż 4–5 min.','Sos: czosnek, oliwa, cytryna, natka.','Podawaj kurczaka na kalafiorze z sosem.'],x:'na stronie FitLine jest tylko kurczak – resztę uzupełniłam.',u:'cauliflower-rice-with-chicken-garlic-sauce'},
+{id:'dorsz-o',c:'Z2',n:'Pieczony dorsz z oliwkami i salsą',m:'ok. 20 min · 1 porcja',i:['200 g dorsza','¼ szklanki oliwek','½ szklanki pomidorów','1–2 łyżki oliwy, pieprz','ok. 100 g zielonych warzyw na parze'],s:['Nagrzej piekarnik do 180°C.','Na dorsza wyłóż oliwki i pomidory, polej oliwą.','Piecz 15 min, podawaj z warzywami.'],x:'bez soli; oliwki daj w mniejszej ilości.',u:'baked-cod-with-olive-tomato-salsa'},
+{id:'krew',c:'Z2',n:'Sałatka z krewetkami i awokado',m:'ok. 7 min · 1 porcja',i:['200 g krewetek','½ awokado','1 pomidor','garść sałaty','cytryna, oliwa, pieprz'],s:['Wymieszaj składniki.','Skrop cytryną i oliwą.']},
+{id:'tun',c:'Z2',n:'Tuńczyk z awokado',m:'ok. 5 min · 1 porcja',i:['1 puszka tuńczyka w sosie własnym','½ awokado','1 pomidor, ½ ogórka','1 łyżeczka sezamu, cytryna'],s:['Wymieszaj w misce.','Posyp sezamem.']},
+{id:'tofu-s',c:'Z2',n:'Tofu ze szpinakiem i pieczarkami',m:'ok. 10 min · 1 porcja',i:['150 g tofu','1 szklanka szpinaku','½ szklanki pieczarek','½ łyżeczki kurkumy, pieprz','1–2 łyżki oliwy'],s:['Smaż tofu z kurkumą 3 min.','Dodaj pieczarki na 3 min.','Dorzuć szpinak, aż zwiędnie.'],x:'bez soli.'},
+{id:'tofu-q',c:'C',n:'Grillowane tofu z komosą i papryką',m:'ok. 10 min · 1 porcja',i:['100 g tofu','½ szklanki komosy','½ szklanki pieczonej papryki','1 łyżeczka oliwy'],s:['Ugrilluj tofu, upiecz paprykę.','Ułóż z komosą, polej oliwą.'],x:'kasza z białkiem = dzień czerwony.'},
+{id:'papr-r',c:'C',n:'Papryki z ryżem kalafiorowym i jaśminowym',m:'ok. 35 min · 2 porcje',i:['2 papryki','100 g ryżu kalafiorowego','100 g ryżu jaśminowego','80 g pomidorków','50 g fety','oliwa, czosnek, bazylia'],s:['Podsmaż czosnek, dodaj oba ryże i pomidorki na 5 min.','Napełnij papryki, posyp fetą.','Piecz 20 min w 190°C.']},
+{id:'dorsz-j',c:'C',n:'Dorsz z sosem jogurtowo-ziołowym',m:'ok. 20 min · 1 porcja',i:['filet z dorsza','porcja jogurtu (Feel Good lub grecki)','cytryna, natka','brokuł na parze'],s:['Piecz dorsza 15–20 min w 180°C.','Jogurt wymieszaj z natką.','Podawaj z brokułem.']},
+{id:'losos-j',c:'C',n:'Łosoś z sosem jogurtowym',m:'ok. 15 min · 1 porcja',i:['filet z łososia','porcja jogurtu','cytryna, koperek','warzywa na parze'],s:['Grilluj łososia 4–5 min z każdej strony.','Podawaj z warzywami i sosem.']},
+{id:'lasa',c:'C',n:'Lasagne z cukinii z ricottą i kurczakiem',m:'ok. 25 min · 1 porcja',i:['1 cukinia w plastrach','50 g ricotty','100 g kurczaka','½ szklanki sosu pomidorowego'],s:['Układaj warstwami w naczyniu.','Piecz 20 min w 180°C.']},
+{id:'papr-i',c:'C',n:'Papryka z indykiem i jogurtem',m:'ok. 15 min · 1 porcja',i:['1 papryka','1 szklanka ryżu brązowego lub komosy','100 g mielonego indyka','jogurt, hummus','ogórek, pomidorki, przyprawy'],s:['Wymieszaj farsz.','Napełnij paprykę, opcjonalnie piecz 10 min.','Dodaj jogurt i hummus.']},
+{id:'batat',c:'C',n:'Batat z indykiem i komosą',m:'ok. 15 min + pieczenie',i:['1 batat','100 g indyka','½ szklanki komosy','szpinak, oliwa, jogurt'],s:['Upiecz batata.','Napełnij indykiem, komosą i szpinakiem.','Polej jogurtem.']},
+{id:'hall',c:'C',n:'Sałatka z cukinii i halloumi z ryżem',m:'ok. 25 min · 2 porcje',i:['2 cukinie','150 g halloumi','120 g ryżu','oliwa, cytryna, mięta'],s:['Grilluj cukinię i halloumi.','Ułóż na ryżu z ziołami.'],x:'halloumi jest słone – nie dosalaj.'},
+{id:'omlet',c:'C',n:'Omlet z serem i awokado',m:'ok. 10 min · 1 porcja',i:['3 jajka','30 g cheddara','½ awokado','6 pomidorków','łyżeczka masła'],s:['Smaż jajka 2–3 min.','Posyp serem, złóż, podaj z awokado.']},
+{id:'wol',c:'C',n:'Miska z wołowiną i awokado',m:'ok. 10 min · 1 porcja',i:['100 g mielonej wołowiny','½ awokado','1 pomidor','1 jajko na twardo'],s:['Pokrój dodatki.','Ułóż z ciepłą wołowiną.']},
+{id:'gul',c:'C',n:'Gulasz z warzyw korzeniowych z Omega',m:'ok. 15 min · 1 porcja',i:['½ szklanki marchwi','½ szklanki batata','37 kropli Omega 3','zioła, bulion'],s:['Gotuj warzywa 10–15 min.','Poza ogniem wmieszaj Omega 3.']},
+{id:'nales',c:'C',n:'Placuszki z twarogiem',m:'ok. 10 min · śniadanie',i:['100 g twarogu','1 jajko','2 łyżki mąki migdałowej','cynamon, olej kokosowy'],s:['Zmiksuj ciasto.','Smaż placuszki 2–3 min z każdej strony.']}
+];
+const EDA=[
+{id:'e-dorsz',c:'B',n:'Dorsz grillowany',m:'ok. 20 min · 1 porcja',i:['200 g świeżego dorsza','½ ząbka czosnku','szczypta ziół prowansalskich','pieprz','½ łyżki octu jabłkowego'],s:['Rybę oprósz ziołami i pieprzem, skrop octem.','Natrzyj ją przeciśniętym czosnkiem.','Grilluj na suchej patelni grillowej z obu stron, aż się zrumieni.'],x:'bez oleju i soli; surówkę i kaszę z oryginału pomijasz w dzień biały.'},
+{id:'e-sandacz',c:'B',n:'Grillowany sandacz',m:'ok. 20 min · 1 porcja',i:['200 g świeżego sandacza','pieprz','1 łyżeczka natki pietruszki'],s:['Oprósz rybę pieprzem.','Grilluj na suchej patelni grillowej lub piecz w 180°C ok. 15 min.','Posyp natką.'],x:'bez oleju; salsa z suszonymi pomidorami i miodem oraz kasza – tylko w dzień czerwony.'},
+{id:'e-tunczyk',c:'B',n:'Stek z tuńczyka',m:'ok. 15 min · 1 porcja',i:['200 g świeżego tuńczyka','¼ cytryny','pieprz'],s:['Oprósz tuńczyka pieprzem i skrop cytryną.','Grilluj na patelni grillowej po 2–3 min z każdej strony.'],x:'bez soli; puree z pietruszki z gruszką i surówka z burakiem – w stabilizacji.'},
+{id:'e-kurczak-r',c:'B',n:'Pieczony kurczak w rozmarynie z czosnkiem',m:'ok. 25 min · 1 porcja',i:['150 g piersi z kurczaka','1 ząbek czosnku','1 łyżka rozmarynu','pieprz'],s:['Natrzyj mięso czosnkiem, rozmarynem i pieprzem.','Piecz w zamkniętym naczyniu w 180°C ok. 15–20 min.'],x:'bez oleju, musztardy i soli. W dzień zielony dodaj brokuły z 2–3 łyżkami oliwy.'},
+{id:'e-pstrag',c:'B',n:'Pstrąg pieczony z cytryną',m:'ok. 25 min · 1 porcja',i:['200 g pstrąga','½ cytryny','rozmaryn','natka pietruszki'],s:['Skrop rybę cytryną, posyp rozmarynem.','Piecz w 180°C ok. 15 min.','Posyp natką.'],x:'bez płatków migdałów i soli; kasza i sałatka z grejpfrutem – dzień czerwony.'},
+{id:'e-krew-sz',c:'Z1',n:'Krewetki ze szpinakiem',m:'ok. 15 min · 1 porcja',i:['200 g krewetek tygrysich','1 ząbek czosnku','ok. 150 g szpinaku','szczypta ostrej papryki, pieprz','2–3 łyżki oleju rzepakowego'],s:['Krewetki wymieszaj z czosnkiem, papryką i pieprzem.','Smaż na łyżce oleju ok. 5 min.','Dorzuć szpinak na minutę, polej resztą oleju.'],x:'bez cebuli, soli i makaronu; krewetek 200 g zamiast 84 g.'},
+{id:'e-krew-cz',c:'Z1',n:'Krewetki z czosnkiem i natką',m:'ok. 15 min · 1 porcja',i:['200 g krewetek','1 ząbek czosnku','¼ papryczki chili','natka pietruszki','2 łyżki oleju kokosowego','sałatka: ok. 150 g szpinaku + do 3 pomidorków, oliwa, bazylia'],s:['Na oleju podsmaż chili i czosnek 2 min.','Dodaj krewetki i smaż do zaróżowienia.','Posyp natką. Podawaj z sałatką ze szpinaku.'],x:'olej kokosowy zamiast mleczka kokosowego; bez kaszy, awokado i czerwonej papryki.'},
+{id:'e-krew-sal',c:'Z1',n:'Sałatka z krewetkami w czosnku',m:'ok. 15 min · 1 porcja',i:['200 g krewetek','¼ ząbka czosnku','sok z plastra cytryny','ok. 150 g jarmużu','do 6 pomidorków','mięta','1 łyżka oleju kokosowego + 1–2 łyżki oliwy'],s:['Krewetki wymieszaj z czosnkiem, cytryną i pieprzem.','Zgrilluj je na oleju kokosowym.','Ułóż na posiekanym jarmużu z pomidorkami i miętą, polej oliwą.'],x:'bez soli i pieczywa.'},
+{id:'e-losos-p',c:'Z1',n:'Łosoś z pomidorkami na rukoli',m:'ok. 20 min · 1 porcja',i:['200 g łososia','6 pomidorków koktajlowych','plaster limonki','ok. 100 g rukoli','2 łyżki oleju kokosowego lub oliwy','pieprz'],s:['Łososia oprósz pieprzem, posmaruj olejem, skrop limonką.','Ułóż na nim przekrojone pomidorki i piecz w 180°C ok. 10–12 min.','Podawaj na rukoli polanej resztą oleju.'],x:'bez batatów i soli.'},
+{id:'e-dorsz-c',c:'Z1',n:'Dorsz pieczony z cukinią',m:'ok. 20 min · 1 porcja',i:['200 g dorsza','ok. 150 g cukinii','⅓ cytryny','tymianek, pieprz','2–3 łyżki oliwy'],s:['Cukinię w plastrach ułóż w naczyniu, na niej rybę i plastry cytryny.','Oprósz tymiankiem i pieprzem, piecz w 180°C 15 min.','Polej oliwą po upieczeniu.'],x:'bez ryżu, awokado i soli.'},
+{id:'e-losos-b',c:'Z1',n:'Łosoś w sosie brokułowym',m:'ok. 25 min · 1 porcja',i:['200 g łososia','ok. 150 g brokuła','1 ząbek czosnku','2 łyżki oliwy','zioła prowansalskie, pieprz'],s:['Łososia oprósz ziołami i gotuj na parze 10–15 min.','Brokuł ugotuj al dente, zblenduj z czosnkiem, oliwą i pieprzem.','Polej rybę sosem.'],x:'oliwa zamiast jogurtu; bez orzechów, ryżu i soli.'},
+{id:'e-tofu-k',c:'Z1',n:'Tofucznica z kurkumą i pomidorkami',m:'ok. 10 min · 1 porcja',i:['150 g tofu','do 6 pomidorków','ok. 100 g szpinaku','natka pietruszki','kurkuma, pieprz','2 łyżki oleju kokosowego'],s:['Pokruszone tofu wymieszaj z kurkumą i pieprzem.','Smaż na oleju ok. 2 min, dodaj szpinak i pomidorki.','Posyp natką.'],x:'bez cebuli, pieczywa i soli; dodany szpinak jako porcja zielonych warzyw.'},
+{id:'e-omlet',c:'Z2',n:'Omlet ze szpinakiem',m:'ok. 10 min · 1 porcja',i:['2 jajka','garść szpinaku','¼ ząbka czosnku','1 łyżka oleju','pieprz'],s:['Podsmaż czosnek i szpinak.','Wlej roztrzepane jajka, smaż pod przykryciem ok. 5 min.'],x:'bez mozzarelli i pieczywa. W fazie 1 pamiętaj o limicie 2 jajek dziennie.'},
+{id:'e-jajecznica',c:'Z2',n:'Jajecznica ze szczypiorkiem na rukoli',m:'ok. 10 min · 1 porcja',i:['2 jajka','garść rukoli','szczypiorek','1 łyżka oleju','pieprz'],s:['Usmaż jajecznicę na oleju.','Podaj na rukoli, posyp szczypiorkiem.'],x:'bez cebuli, pieczywa i soli.'},
+{id:'e-klopsiki',c:'Z2',n:'Klopsiki drobiowe z pieczarkami',m:'ok. 30 min · 1 porcja',i:['150 g piersi z kurczaka, zmielonej','ok. 120 g pieczarek','½ czerwonej cebuli','1 łyżka oleju kokosowego','pieprz, ostra papryka'],s:['Podsmaż cebulę i pieczarki, aż odparują.','Wymieszaj z mięsem i przyprawami, uformuj klopsiki.','Usmaż na złoto. Podawaj z zieloną sałatą.'],x:'bez soli i puree ziemniaczanego.'},
+{id:'e-kurczak-sz',c:'Z2',n:'Kurczak z pomidorkami i szpinakiem',m:'ok. 15 min · 1 porcja',i:['150 g piersi z kurczaka','1 ząbek czosnku','4 pomidorki, ⅓ szklanki przecieru','szczypta chili','ok. 100 g szpinaku','2 łyżki oleju','natka'],s:['Usmaż kurczaka w kostce na oleju.','Dodaj czosnek, pomidorki, chili, potem przecier i trochę wody; duś 10 min.','Wmieszaj szpinak, posyp natką.'],x:'bez fety, ryżu i soli.'},
+{id:'e-krew-lim',c:'Z2',n:'Krewetki w sosie limonkowo-kokosowym',m:'ok. 15 min · 1 porcja',i:['200 g krewetek','⅓ cukinii','1 ząbek czosnku, chili','¼ szklanki mleczka kokosowego','⅓ szklanki bulionu','½ limonki','1 łyżka oleju kokosowego'],s:['Podsmaż czosnek i chili na oleju.','Dodaj krewetki i cukinię na 5 min.','Wlej bulion, mleczko i sok z limonki, gotuj 5 min.'],x:'bez cebuli, ryżu i soli.'},
+{id:'e-dorada',c:'Z2',n:'Pieczona dorada z salsą z awokado',m:'ok. 25 min · 1 porcja',i:['200 g dorady','2 plastry cytryny','¼ awokado','1 pomidor','majeranek, pieprz','zielona sałata z oliwą'],s:['Rybę skrop cytryną, oprósz przyprawami, piecz w 180°C ok. 20 min.','Awokado i pomidora pokrój w kostkę.','Nałóż salsę na rybę, podawaj z sałatą.'],x:'bez kaszy i surówki z jabłkiem; bez soli.'},
+{id:'e-cukiniata',c:'Z2',n:'Cukiniata z jajkiem',m:'ok. 15 min · 1 porcja',i:['150 g cukinii','½ szklanki pomidorów krojonych','1–2 jajka','½ ząbka czosnku','1 łyżka oleju','bazylia, natka'],s:['Podsmaż czosnek i cukinię 2–3 min.','Dodaj pomidory i bazylię, duś 4 min.','Wbij jajka i duś pod przykryciem do ścięcia.'],x:'bez cebuli, oliwek, migdałów i soli.'},
+{id:'e-pulpety',c:'C',n:'Pulpeciki rybne w sosie pomidorowym',m:'ok. 30 min · 1 porcja',i:['80 g dorsza, zmielonego','¼ bułki grahamki','1 jajko','koper, czosnek','⅔ szklanki pomidorów krojonych','curry, bazylia, oregano','1 łyżeczka oleju'],s:['Namoczoną bułkę połącz z rybą, jajkiem, przyprawami i koprem.','Uformuj pulpety i obsmaż.','Zalej pomidorami z ziołami i duś do miękkości.']},
+{id:'e-kotleciki',c:'C',n:'Drobiowe kotleciki mielone',m:'ok. 30 min · 1 porcja',i:['100 g mielonego drobiu','1¼ łyżki zmielonych płatków owsianych','1 jajko','⅓ cebuli, 1 ząbek czosnku','olej, pieprz'],s:['Podsmaż cebulę z czosnkiem.','Wymieszaj z mięsem, płatkami i jajkiem.','Uformuj kotleciki i usmaż.'],x:'płatki z mięsem = dzień czerwony.'},
+{id:'e-czosnkowy',c:'C',n:'Czosnkowy kurczak w panierce',m:'ok. 25 min · 1 porcja',i:['90 g piersi z kurczaka','¾ kromki chleba żytniego','1 ząbek czosnku','sok z plastra cytryny','¾ łyżki oleju kokosowego'],s:['Chleb porwij i wymieszaj z czosnkiem, cytryną i połową oleju.','Obtocz kurczaka w tej panierce.','Usmaż na reszcie oleju.']},
+{id:'e-faszerowana',c:'C',n:'Faszerowana pierś kurczaka',m:'ok. 25 min · 1 porcja',i:['100 g piersi z kurczaka','2 plastry suszonych pomidorów','30 g fety','zioła prowansalskie, pieprz'],s:['Natnij pierś, nadziej pomidorami i fetą.','Piecz w 180°C ok. 15 min.']},
+{id:'e-indyk',c:'C',n:'Indyk po azjatycku z makaronem ryżowym',m:'ok. 15 min · 1 porcja',i:['80 g mielonego indyka','66 g makaronu ryżowego','½ czerwonej papryki, chili','nerkowce','czosnek, imbir, cytryna, sos sojowy','kolendra, kiełki'],s:['Ugotuj makaron, upraż orzechy.','Dressing: czosnek, imbir, sos sojowy, cytryna.','Usmaż mięso z papryką, wymieszaj z makaronem i dressingiem.']},
+{id:'e-losos-cyt',c:'C',n:'Pieczony łosoś z sosem cytrynowo-ziołowym',m:'ok. 25 min · 1 porcja',i:['100 g łososia','1 łyżka jogurtu naturalnego','1 łyżeczka musztardy','czosnek, cytryna, rozmaryn, zioła'],s:['Łososia piecz w 180°C ok. 15 min.','Zblenduj jogurt z musztardą, czosnkiem, ziołami i cytryną.','Polej rybę sosem.'],x:'w dzień zielony stabilizacji: zamiast jogurtu użyj oliwy z cytryną i ziołami.'}
+].map(r=>({...r,src:'eda'}));
+
+const RC={all:'Wszystkie',B:'Dni białe',base:'Podstawy dnia zielonego',Z1:'Dni zielone – faza 1',Z2:'Stabilizacja – dni zielone',C:'Dni czerwone'};
+
+const LS='pa-cellreset-v1';
+const DEF={v:1,updated:0,set:{meals:['08:00','12:00','16:00','20:00'],alarm:15,train:'17:30',mode:'label',kcal:0},days:{},meas:[]};
+let S;
+try{S=JSON.parse(localStorage.getItem(LS))||null}catch(e){S=null}
+if(!S||S.v!==1)S=structuredClone(DEF);
+S.set={...DEF.set,...S.set};
+let db=null,dref=null,wTimer=null,writing=false;
+function save(){S.updated=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  if(dref){clearTimeout(wTimer);wTimer=setTimeout(push,1200)}}
+async function push(){if(!dref||writing)return;writing=true;try{await dref.set({s:JSON.stringify(S),u:S.updated})}catch(e){$('syncInfo').textContent='Zapis na tym urządzeniu (synchronizacja chwilowo niedostępna).'}writing=false}
+function day(k){return S.days[k]||(S.days[k]={m:[0,0,0,0],t:0,w:0})}
+
+const today=new Date();
+const clamp=d=>{const i=idx(d);return i<0?new Date(START):i>=TOTAL?add(START,TOTAL-1):new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+let sel=clamp(today),view='dzis',rf='all',hlR=null,calMode='open';
+
+function supp(I,slot){const lab=S.set.mode==='label',p1=I.phase===1;
+  if(lab){if(slot===0)return{b:['Herbaslim 250 ml','1 miarka Activize','1 saszetka Basics','3 kaps. ProShape Amino'],a:[]};
+    if(slot===3)return{b:['Herbaslim 250 ml'],a:['3 miarki Restorate w 250 ml wody (porcja dzienna)']};return{b:['Herbaslim 250 ml'],a:[]}}
+  if(!p1){if(slot===0)return{b:['Herbaslim 250 ml','Activize','1 saszetka Basics','3 kaps. ProShape Amino'],a:[]};if(slot===3)return{b:['Herbaslim 250 ml'],a:['Restorate przed snem']};return{b:['Herbaslim 250 ml'],a:[]}}
+  const b=[['Herbaslim 250 ml','3 miarki Activize','3 kaps. ProShape Amino'],['Herbaslim 250 ml','3 miarki Activize','1 saszetka Basics'].concat(I.type==='Z'?['3 kaps. ProShape Amino']:[]),['Herbaslim 250 ml','3 miarki Activize','3 kaps. ProShape Amino'],['Herbaslim 250 ml','3 miarki Activize Oxyplus','3 kaps. ProShape Amino']][slot];
+  return{b,a:[slot===3?'woda + 2 miarki Restorate (3 miarki pomagają zasnąć)':'woda 250 ml + 2 miarki Restorate']}}
+function food(I,slot){const t=I.type;
+  if(t==='C')return slot===0?'Dzień wolny: jesz, na co masz ochotę, także nabiał i pieczywo. 3–5 posiłków, bez podjadania.':'Dowolny posiłek. Pamiętaj: jutro dzień biały.';
+  if(t==='B')return slot===0?'Na zimno: 2 jajka (limit dnia) albo 150 g kurczaka lub indyka, 200 g ryby, 150 g tofu.':'150 g kurczaka lub indyka, 200 g ryby lub owoców morza albo 150 g tofu. Bez tłuszczu, warzyw i soli.';
+  if(slot===0)return'100–200 ml domowego jogurtu z namoczonym siemieniem i słonecznikiem + 1 jajko.';
+  return'Najpierw 150 g zielonych warzyw z 2–3 łyżkami oleju, potem porcja białka.'+(I.phase===2?' Kaszę dodawaj tylko do posiłku z samymi warzywami.':'')}
+const RULES={B:'Samo białko, bez tłuszczu, warzyw, soli i cukru. 4 posiłki co 3–4 h, jajka max 2.',Z:'Białko + 150 g zielonych warzyw i 2–3 łyżki oleju do posiłków. Bez kukurydzy, strączków, ziemniaków, cebuli i oliwek.',C:'Dzień wolny, 3–5 posiłków. Następnego dnia dzień biały.'};
+const ttime=k=>day(k).tt||S.set.train;
+function mins(t){const [h,m]=t.split(':').map(Number);return h*60+m}
+function hm(n){n=(n+1440)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+
+function renderHead(){const I=info(sel);$('hTitle').textContent=I.title;$('heroArt').setAttribute('class',I.type);$('hSub').textContent=I.sub+' · '+TN[I.type].toLowerCase();
+  $('todayD').classList.toggle('on',key(sel)===key(clamp(today)))}
+function renderRibbon(){const c=(a,b)=>{let h='';for(let i=a;i<b;i++){const d=add(START,i),k=key(d),I=info(d),dd=S.days[k],ok=dd&&dd.ok,done=!ok&&dd&&dd.m.every(Boolean);
+  h+=`<button class="cell ${I.type}${ok?' ok':''}${done?' done':''}${k===key(sel)?' sel':''}" data-k="${k}" title="${esc(fmt(d)+' · '+TN[I.type]+(ok?' · udany':''))}" aria-label="${esc(fmt(d))}"></button>`}return h};
+  $('ribbon').innerHTML=`<div class="rrow"><span class="rlab">Faza 1 · 28 dni</span><div class="cells p1">${c(0,28)}</div></div><div class="rrow"><span class="rlab">Stabilizacja · 90 dni</span><div class="cells p2">${c(28,118)}</div></div>`}
+function renderDay(){const I=info(sel),k=key(sel),D=day(k),st=S.set;
+  const tp=$('dType');tp.className='pill t'+I.type;tp.textContent=TN[I.type];$('dDate').textContent=fmt(sel);
+  const ob=$('okBtn');ob.classList.toggle('on',!!D.ok);ob.setAttribute('aria-pressed',String(!!D.ok));ob.textContent=D.ok?'✓ Dzień udany':'Odhacz dzień jako udany';
+  const past=Math.min(TOTAL,Math.max(0,idx(new Date())+1)),okN=Object.entries(S.days).filter(([kk,v])=>v.ok&&idx(pk(kk))<Math.max(past,1)+0&&idx(pk(kk))>=0).length;
+  $('score').textContent=past?`Udane dni: ${okN} z ${past}`:'';
+  const n=NOTES[k];$('dNote').hidden=!n;$('dNote').textContent=n||'';$('dRules').textContent=RULES[I.type];
+  const items=MEALS.map((m,s)=>{const sp=supp(I,s);return{t:st.meals[s],h:`<li><span class="tm">${esc(st.meals[s])}</span><div><h3>${m}</h3><p><span class="lab">Przed (${esc(st.alarm)} min):</span> ${esc(sp.b.join(' · '))}</p><p><span class="lab">Na talerzu:</span> ${esc(food(I,s))}</p>${sp.a.length?`<p><span class="lab">Po 15 min:</span> ${esc(sp.a.join(' · '))}</p>`:''}${pickH(I,D,s)}${logH(D,s)}</div><button class="chk${D.m[s]?' on':''}" data-m="${s}" aria-pressed="${!!D.m[s]}" aria-label="Odhacz: ${m}">${D.m[s]?'✓':''}</button></li>`}});
+  if(I.train!==REST){const tt=ttime(k),ext=S.set.mode==='label'?'Po treningu opcjonalnie 3 kaps. Amino.':(I.phase===2?'Activize przed, 3 kaps. Amino po treningu.':'');
+    items.push({t:I.train===WALK?'—':tt,h:`<li class="li-tr"><span class="tm">${I.train===WALK?'☀':esc(tt)}</span><div><h3>${esc(I.train)}</h3><p class="muted">${I.train===WALK?'Tydzień 1: bez sportu, spokojny spacer.':esc((I.lm&&I.train!==RUN?`Les Mills+ → plan ${I.lm}. `:'')+(I.lm&&I.type==='B'&&/ATTACK|COMBAT/.test(I.train)?'Dzień biały – ćwicz spokojniej albo wybierz krótszy BODYBALANCE. ':'')+(ext||'Trening w dzień '+TN[I.type].toLowerCase().replace('dzień ','')+'.'))}</p></div><button class="chk${D.t?' on':''}" data-t="1" aria-pressed="${!!D.t}" aria-label="Odhacz trening">${D.t?'✓':''}</button></li>`})}
+  (D.x||[]).forEach((x,j)=>items.push({t:x.t||'18:00',h:`<li class="li-tr"><span class="tm">${esc(x.t||'18:00')}</span><div><h3>${esc(x.n)}</h3><p class="muted">Twój trening · ${esc(x.m||45)} min</p></div><button class="chk${x.d?' on':''}" data-xc="${j}" aria-pressed="${!!x.d}" aria-label="Odhacz: ${esc(x.n)}">${x.d?'✓':''}</button></li>`}));
+  $('xList').innerHTML=(D.x||[]).map((x,j)=>`<li><span>${esc(x.t||'')} · ${esc(x.n)} · ${esc(x.m||45)} min</span><button class="del" data-xdel="${j}" aria-label="Usuń ${esc(x.n)}">✕</button></li>`).join('')||'<li class="muted" style="border:0">Brak – dodaj poniżej.</li>';
+  const nx=info(add(sel,1));if(nx&&nx.type==='Z'&&nx.phase===1&&I.type!=='C')items.push({t:'21:00',h:`<li><span class="tm">21:00</span><div><h3>Na jutro</h3><p>Namocz 1 łyżkę siemienia i 1 łyżkę słonecznika w 2 łyżkach wody. Jutro dzień zielony.</p></div><span></span></li>`});
+  items.sort((a,b)=>(a.t==='—'?-1:mins(a.t))-(b.t==='—'?-1:mins(b.t)));$('tl').innerHTML=items.map(x=>x.h).join('');
+  const kg=lastKg(),L=Math.round(kg*0.4)/10,g=Math.ceil(L*4);$('wInfo').textContent=`Cel: ok. ${L.toFixed(1).replace('.',',')} l (400 ml na 10 kg). Herbaslim się liczy.`;
+  $('glasses').innerHTML=Array.from({length:g},(_,i)=>`<button class="gl${i<D.w?' on':''}" data-g="${i}" aria-label="Szklanka ${i+1}"></button>`).join('')+`<span class="muted" style="align-self:center">${D.w} × 250 ml</span>`;
+  renderKcal(I,D);$('trName').textContent=I.train;$('trTime').value=ttime(k);$('trTime').disabled=I.train===REST||I.train===WALK;
+  const cats=I.type==='B'?['B']:I.type==='C'?['C']:I.phase===1?['base','Z1']:['Z2','Z1'];const pool=allR().filter(r=>cats.includes(r.c));
+  const pick=[0,1,2].map(j=>pool[(I.i*3+j)%pool.length]).filter((r,j,a)=>a.indexOf(r)===j);
+  $('sug').innerHTML=pick.map(r=>`<a href="#przepisy" data-r="${r.id}">${esc(r.n)}<br><span class="muted" style="font-weight:400;font-size:14px">${esc(r.m)}</span></a>`).join('')}
+function renderCal(){let h=['pon','wt','śr','czw','pt','sob','nd'].map(x=>`<div class="hd">${x}</div>`).join('');let lastM=-1;
+  for(let i=0;i<TOTAL;i++){const d=add(START,i),k=key(d),I=info(d),wd=(d.getDay()+6)%7;
+    if(d.getMonth()!==lastM){lastM=d.getMonth();h+=`<h3 class="mh">${esc(d.toLocaleDateString('pl-PL',{month:'long',year:'numeric'}))}</h3>`;for(let j=0;j<wd;j++)h+='<div></div>'}
+    const dd=S.days[k],ok=dd&&dd.ok,td=dd&&(dd.t||(dd.x||[]).some(x=>x.d)),done=!ok&&dd&&dd.m.every(Boolean),tr=I.train===REST?'':I.train.split(' ·')[0];
+    h+=`<button class="cd ${I.type}${k===key(sel)?' sel':''}${done?' done':''}${ok?' ok':''}" data-k="${k}" aria-label="${esc(fmt(d)+', '+TN[I.type]+(ok?', dzień udany':'')+(td?', trening zrobiony':''))}"><span class="n">${d.getDate()}</span><span class="t">${esc(tr)}${dd&&dd.x&&dd.x.length?` +${dd.x.length}`:''}</span>${td?`<span class="tk"><span class="l">trening ✓</span><span class="s">T✓</span></span>`:''}${NOTES[k]?`<span class="t">★</span>`:''}</button>`}
+  $('cal').innerHTML=h;$('cal').classList.toggle('mode',calMode!=='open');
+  const past=Math.max(1,Math.min(TOTAL,idx(new Date())+1)),okN=Object.entries(S.days).filter(([kk,v])=>v.ok&&idx(pk(kk))>=0&&idx(pk(kk))<past).length,tN=Object.entries(S.days).filter(([kk,v])=>(v.t||(v.x||[]).some(x=>x.d))&&idx(pk(kk))>=0&&idx(pk(kk))<TOTAL).length;
+  $('cmSum').textContent=(calMode==='ok'?'Kliknij dzień, by oznaczyć go jako udany (albo cofnąć). ':calMode==='t'?'Kliknij dzień, by odhaczyć trening (albo cofnąć). ':'')+`Udane dni: ${okN} z ${past} · zrobione treningi: ${tN}`;
+  document.querySelectorAll('[data-cm]').forEach(b=>{const on=b.dataset.cm===calMode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
+const allR=()=>R.concat(EDA,(S.my||[]).map(r=>({...r,my:true})));
+function renderRec(){$('chips').innerHTML=Object.entries(RC).map(([k,v])=>`<button class="chip${rf===k?' on':''}" data-c="${k}">${v}</button>`).join('');
+  const q=$('rq').value.trim().toLowerCase();const list=allR().filter(r=>(rf==='all'||(rf==='my'?r.my:rf==='eda'?r.src==='eda':r.c===rf))&&(!q||(r.n+' '+r.i.join(' ')).toLowerCase().includes(q)));
+  const band={B:'var(--wbg)',base:'var(--sage)',Z1:'var(--sage)',Z2:'var(--sage)',C:'var(--plum)'};
+  $('rgrid').innerHTML=list.length?list.map(r=>`<article class="rc${r.id===hlR?' hl':''}" id="r-${r.id}"><div class="band" style="background:${band[r.c]};${r.c==='B'?'border-bottom:1px solid var(--line)':''}"></div><div class="in"><h3>${esc(r.n)}</h3><p class="muted" style="margin:2px 0 8px;font-size:14px">${esc(RC[r.c])} · ${esc(r.m)}</p><b>Składniki</b><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><b>Przygotowanie</b><ol>${r.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${r.x?`<div class="cr"><b>CellReset:</b> ${esc(r.x)}</div>`:''}${r.my?(r.u&&/^https:\/\//.test(r.u)?`<p style="margin:10px 0 0"><a href="${esc(r.u)}" style="color:var(--plumink)">Źródło przepisu</a></p>`:''):(r.u?`<p style="margin:10px 0 0"><a href="https://www.fitline.com/pl/pl-pl/recipes/${r.u}" style="color:var(--plumink)">Przepis na fitline.com</a></p>`:'')}${r.my?`<div class="row" style="margin-top:10px"><span class="pill tB" style="border-color:var(--line)">Mój przepis</span><button class="btn mini" data-edit="${esc(r.id)}">Edytuj</button><button class="btn mini" data-delr="${esc(r.id)}">Usuń</button></div>`:''}<div class="row" style="margin-top:10px"><button class="btn mini" data-eat="${esc(r.id)}">Dodaj do licznika</button><button class="btn mini" data-shop="${esc(r.id)}">Do listy zakupów</button></div></div></article>`).join(''):'<p class="muted">Brak przepisów dla tego wyszukiwania.</p>';
+  if(hlR){const el=$('r-'+hlR);if(el)el.scrollIntoView({block:'start'});hlR=null}}
+const MF=[['kg','Waga'],['bu','Biust'],['ta','Talia'],['br','Brzuch'],['bi','Biodra'],['ud','Udo'],['ra','Ramię']];
+function lastKg(){const m=[...S.meas].filter(x=>x.kg).sort((a,b)=>a.d<b.d?-1:1);return m.length?m[m.length-1].kg:60}
+function renderProg(){const m=[...S.meas].sort((a,b)=>a.d<b.d?-1:1),f=m[0];
+  const n2=v=>v==null||v===''?'–':String(v).replace('.',',');
+  $('mt').innerHTML=m.length?`<thead><tr><th>Data</th>${MF.map(x=>`<th>${x[1]}</th>`).join('')}<th>Ciśn.</th><th>Notatka</th><th></th></tr></thead><tbody>${m.map((r,i)=>`<tr><td>${esc(pk(r.d).toLocaleDateString('pl-PL'))}</td>${MF.map(x=>{const v=r[x[0]],b=f[x[0]];const dl=i&&v!=null&&b!=null?Math.round((v-b)*10)/10:null;return`<td>${esc(n2(v))}${dl!=null?` <span class="muted">(${dl>0?'+':''}${esc(n2(dl))})</span>`:''}</td>`}).join('')}<td>${esc(r.bp||'')}</td><td style="white-space:normal;text-align:left">${esc(r.no||'')}</td><td><button class="del" data-del="${esc(r.d)}" aria-label="Usuń pomiar">✕</button></td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="muted">Brak pomiarów. Dodaj pierwszy, z dnia startu.</td></tr></tbody>';
+  const k=m.filter(r=>r.kg);$('kgNow').textContent=k.length?n2(k[k.length-1].kg)+' kg':'–';
+  $('kgDelta').textContent=k.length>1?`${k[k.length-1].kg-k[0].kg>0?'+':''}${n2(Math.round((k[k.length-1].kg-k[0].kg)*10)/10)} kg od ${pk(k[0].d).toLocaleDateString('pl-PL')}`:'';drawKg()}
+function drawKg(){const s=$('kgSvg'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const k=S.meas.filter(r=>r.kg).sort((a,b)=>a.d<b.d?-1:1);
+  if(k.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">Wykres pojawi się po drugim pomiarze</text>`;return}
+  const L=44,Rr=16,T=16,B=28,t0=idx(pk(k[0].d)),t1=Math.max(idx(pk(k[k.length-1].d)),t0+1);let lo=Math.min(...k.map(r=>r.kg)),hi=Math.max(...k.map(r=>r.kg));lo=Math.floor(lo-0.5);hi=Math.ceil(hi+0.5);
+  const x=t=>L+(t-t0)/(t1-t0)*(W-L-Rr),y=v=>T+(hi-v)/(hi-lo)*(H-T-B);let g='';const st=Math.max(1,Math.round((hi-lo)/4));
+  for(let v=lo;v<=hi;v+=st)g+=`<line x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const pts=k.map(r=>[x(idx(pk(r.d))),y(r.kg)]);g+=`<polyline fill="none" stroke="var(--plum)" stroke-width="3" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+  g+=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--plum)"/>`).join('');
+  g+=`<text x="${L}" y="${H-6}">${esc(pk(k[0].d).toLocaleDateString('pl-PL',{day:'numeric',month:'short'}))}</text><text x="${W-Rr}" y="${H-6}" text-anchor="end">${esc(pk(k[k.length-1].d).toLocaleDateString('pl-PL',{day:'numeric',month:'short'}))}</text>`;s.innerHTML=g}
+const kgRO=new ResizeObserver(drawKg);kgRO.observe($('kgFig'));
+function renderSet(){const st=S.set;$('mealTimes').innerHTML=MEALS.map((m,i)=>`<label>${m}<input type="time" id="mt${i}" value="${esc(st.meals[i])}"></label>`).join('');
+  $('alarm').value=String(st.alarm);$('trDef').value=st.train;document.querySelectorAll('input[name=mode]').forEach(r=>r.checked=r.value===st.mode);$('modeWarn').hidden=st.mode!=='program';$('kGoal').value=st.kcal||''}
+function render(){renderHead();if(view==='dzis'){renderRibbon();renderDay()}else if(view==='kalendarz')renderCal();else if(view==='przepisy')renderRec();else if(view==='postepy'){renderProg();renderKW()}else if(view==='zakupy')renderShop();else renderSet()}
+function go(){const h=location.hash.slice(1);view=['dzis','kalendarz','przepisy','zakupy','postepy','ustawienia'].includes(h)?h:'dzis';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));render()}
+window.addEventListener('hashchange',go);
+
+$('prevD').onclick=()=>{if(idx(sel)>0){sel=add(sel,-1);render()}};$('nextD').onclick=()=>{if(idx(sel)<TOTAL-1){sel=add(sel,1);render()}};
+$('todayD').onclick=()=>{sel=clamp(new Date());if(view!=='dzis')location.hash='dzis';else render()};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c){if(view==='kalendarz'&&calMode!=='open'){const D=day(c.dataset.k);if(calMode==='ok')D.ok=D.ok?0:1;else D.t=D.t?0:1;save();renderCal();return}sel=pk(c.dataset.k);if(view!=='dzis')location.hash='dzis';else render();return}
+  const m=e.target.closest('[data-m]');if(m){const D=day(key(sel)),i=+m.dataset.m;D.m[i]=D.m[i]?0:1;save();render();return}
+  if(e.target.closest('[data-t]')){const D=day(key(sel));D.t=D.t?0:1;save();render();return}
+  const g=e.target.closest('[data-g]');if(g){const D=day(key(sel)),i=+g.dataset.g;D.w=D.w===i+1?i:i+1;save();renderDay();return}
+  const r=e.target.closest('[data-r]');if(r){hlR=r.dataset.r;rf='all';return}
+  const ch=e.target.closest('[data-c]');if(ch){rf=ch.dataset.c;renderRec();return}
+  const dl=e.target.closest('[data-del]');if(dl){S.meas=S.meas.filter(x=>x.d!==dl.dataset.del);save();renderProg();return}
+  const ed=e.target.closest('[data-edit]');if(ed){openForm((S.my||[]).find(r=>r.id===ed.dataset.edit));return}
+  const dr=e.target.closest('[data-delr]');if(dr){if(dr.dataset.sure){S.my=(S.my||[]).filter(r=>r.id!==dr.dataset.delr);save();renderRec()}else{dr.dataset.sure='1';dr.textContent='Na pewno?'}return}
+  const tp=e.target.closest('[data-tp]');if(tp){S.set.train=tp.dataset.tp;save();renderSet()}});
+$('xF').onsubmit=e=>{e.preventDefault();const n=$('xN').value.trim();if(!n)return;const D=day(key(sel));(D.x||(D.x=[])).push({n:n.slice(0,80),t:$('xT').value||'18:00',m:Math.max(5,Math.min(300,Math.round(+$('xM').value)||45)),d:0});$('xN').value='';save();render()};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-xc]');if(c){const x=(day(key(sel)).x||[])[+c.dataset.xc];if(x){x.d=x.d?0:1;save();render()}return}
+  const dx=e.target.closest('[data-xdel]');if(dx){const D=day(key(sel));(D.x||[]).splice(+dx.dataset.xdel,1);save();render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(b){calMode=b.dataset.cm;renderCal()}});
+$('okBtn').onclick=()=>{const D=day(key(sel));D.ok=D.ok?0:1;save();render()};
+$('trTime').onchange=e=>{const D=day(key(sel));D.tt=e.target.value||undefined;save()};
+$('trReset').onclick=()=>{delete day(key(sel)).tt;save();renderDay()};
+$('rq').oninput=renderRec;
+document.addEventListener('change',e=>{const t=e.target;if(/^mt\d$/.test(t.id)&&t.value){S.set.meals[+t.id[2]]=t.value;save()}
+  else if(t.id==='alarm'){S.set.alarm=+t.value;save()}else if(t.id==='trDef'&&t.value){S.set.train=t.value;save()}
+  else if(t.name==='mode'){S.set.mode=t.value;save();renderSet()}
+  else if(t.id==='kGoal'){S.set.kcal=Math.max(0,Math.min(5000,Math.round(+t.value)||0));save()}
+  else if(t.dataset&&t.dataset.pp){if(t.checked)shOff.delete(t.dataset.pp);else shOff.add(t.dataset.pp)}
+  else if(t.dataset&&t.dataset.pick!==undefined){const D=day(key(sel));D.p=D.p||['','','',''];D.p[+t.dataset.pick]=t.value;save();renderDay()}
+  else if(t.dataset&&t.dataset.sh){const it=(S.shop||[]).find(x=>x.id===t.dataset.sh);if(it){it.done=t.checked?1:0;save();renderShop()}}});
+$('m_d').value=key(clamp(new Date()));
+$('mf').onsubmit=e=>{e.preventDefault();const r={d:$('m_d').value};if(!r.d)return;
+  MF.forEach(([f])=>{const v=parseFloat(String($('m_'+f).value).replace(',','.'));if(!isNaN(v))r[f]=v});r.bp=$('m_bp').value.trim();r.no=$('m_no').value.trim();
+  S.meas=S.meas.filter(x=>x.d!==r.d).concat(r);save();MF.forEach(([f])=>$('m_'+f).value='');$('m_bp').value='';$('m_no').value='';$('mMsg').textContent='Zapisano.';renderProg()};
+$('resetBtn').onclick=()=>{if($('resetBtn').dataset.sure){S.days={};S.meas=[];save();$('resetBtn').dataset.sure='';$('resetBtn').textContent='Wyczyść odhaczenia, licznik i pomiary';$('resetMsg').textContent='Wyczyszczono.';render()}
+  else{$('resetBtn').dataset.sure='1';$('resetBtn').textContent='Na pewno? Kliknij ponownie';$('resetMsg').textContent='Tej operacji nie da się cofnąć.'}};
+
+const lines=v=>String(v||'').split('\n').map(x=>x.replace(/^\s*([-•*]|\d+[.)])\s*/,'').trim()).filter(Boolean);
+function openForm(r){$('rform').hidden=false;$('rfTitle').textContent=r?'Edytuj przepis':'Nowy przepis';$('f_id').value=r?r.id:'';$('f_raw').value='';$('f_img').value='';
+  $('f_n').value=r?r.n:'';$('f_c').value=r?r.c:'C';$('f_m').value=r?r.m:'';$('f_u').value=r?r.u||'':'';$('f_i').value=r?r.i.join('\n'):'';$('f_s').value=r?r.s.join('\n'):'';$('f_x').value=r?r.x||'':'';
+  $('aiRow').hidden=!smp;$('imgWrap').hidden=!(smp&&smpImg);$('rform').scrollIntoView({block:'start'})}
+$('addR').onclick=()=>openForm(null);$('f_cancel').onclick=()=>{$('rform').hidden=true};
+$('rform').onsubmit=e=>{e.preventDefault();const n=$('f_n').value.trim();if(!n)return;const id=$('f_id').value||'my-'+Date.now().toString(36);
+  const u=$('f_u').value.trim();const r={id,c:$('f_c').value,n,m:$('f_m').value.trim(),i:lines($('f_i').value),s:lines($('f_s').value),x:$('f_x').value.trim(),u:/^https:\/\//.test(u)?u:''};
+  S.my=(S.my||[]).filter(x=>x.id!==id).concat(r);save();$('rform').hidden=true;rf='my';hlR=id;renderRec()};
+const AIP=`Jesteś asystentem programu żywieniowego cellRESET. Z przepisu poniżej (tekst i/lub zdjęcie) wyodrębnij dane i dopasuj go do typu dnia.
+Typy dni: B = dzień biały: tylko białko (jajka max 2 dziennie, kurczak, indyk, ryba, owoce morza, tofu), bez tłuszczu, warzyw, soli, cukru i nabiału. Z1 = dzień zielony fazy 1: białko + zielone warzywa + 2–3 łyżki dobrego oleju; bez kukurydzy, strączków, ziemniaków, cebuli, oliwek, zbóż, nabiału, owoców (dozwolony 1 pomidor), soli i cukru. Z2 = dzień zielony w stabilizacji: jak Z1, a kasze (quinoa, gryczana, jaglana, amarantus) tylko z samymi warzywami, nigdy z mięsem. C = dzień czerwony: wszystko wolno. base = podstawy dnia zielonego (jogurt, koktajl).
+Wybierz najbardziej restrykcyjny typ dnia, do którego przepis da się dopasować drobnymi zmianami. W polu x opisz po polsku krótko te zmiany (np. "bez soli, oliwa zamiast masła"), a jeśli nie trzeba nic zmieniać, zostaw pusty tekst. Nie wymyślaj składników, których nie ma w przepisie.
+Odpowiedz wyłącznie obiektem JSON: {"n":"nazwa","c":"B|Z1|Z2|C|base","m":"czas · porcje","i":["składnik z ilością"],"s":["krok"],"x":"zmiany","u":"link z tekstu albo pusty"}. Wszystko po polsku.`;
+$('f_ai').onclick=async()=>{const raw=$('f_raw').value.trim(),img=$('f_img').files[0];if(!raw&&!img){$('f_st').textContent='Najpierw wklej przepis albo dodaj zrzut ekranu.';return}
+  $('f_ai').disabled=true;$('f_st').textContent='Claude porządkuje przepis…';
+  try{const v=await smp.json(AIP+'\n\nPrzepis:\n<<<\n'+raw.slice(0,8000)+'\n>>>',img&&smpImg?{images:[img],modelTier:'default'}:{modelTier:'default'});
+    const str=x=>typeof x==='string'?x.slice(0,300):'';const arr=x=>Array.isArray(x)?x.filter(y=>typeof y==='string').map(y=>y.slice(0,300)).slice(0,40):[];
+    if(!v||typeof v!=='object')throw 0;$('f_n').value=str(v.n).slice(0,90);if(['B','base','Z1','Z2','C'].includes(v.c))$('f_c').value=v.c;$('f_m').value=str(v.m).slice(0,60);
+    $('f_i').value=arr(v.i).join('\n');$('f_s').value=arr(v.s).join('\n');$('f_x').value=str(v.x).slice(0,200);if(/^https:\/\//.test(str(v.u)))$('f_u').value=str(v.u);
+    $('f_st').textContent='Gotowe. Sprawdź pola i zapisz.'}
+  catch(e){$('f_st').textContent=e&&e.code==='rate_limited'?'Za dużo prób – spróbuj za chwilę.':'Nie udało się uporządkować – wpisz pola ręcznie.'}
+  $('f_ai').disabled=false};
+function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function fold(l){const enc=new TextEncoder();let out='',cur='',n=0;for(const ch of l){const b=enc.encode(ch).length;if(n+b>73){out+=cur+'\r\n ';cur='';n=1}cur+=ch;n+=b}return out+cur}
+const dt=(d,t)=>key(d).replace(/-/g,'')+'T'+t.replace(':','')+'00';
+function ics(){const st=S.set,rg=$('icsRange').value,from=Math.max(0,idx(clamp(new Date()))),to=rg==='week'?Math.min(TOTAL,from+7):rg==='p1'?Math.max(from,P1):TOTAL;
+  const now=new Date(),stamp=now.getUTCFullYear()+String(now.getUTCMonth()+1).padStart(2,'0')+String(now.getUTCDate()).padStart(2,'0')+'T'+String(now.getUTCHours()).padStart(2,'0')+String(now.getUTCMinutes()).padStart(2,'0')+'00Z';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PG Plan na Zdrowie//CellReset//PL','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:CellReset','X-WR-TIMEZONE:Europe/Warsaw','BEGIN:VTIMEZONE','TZID:Europe/Warsaw','BEGIN:DAYLIGHT','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','TZNAME:CEST','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','TZNAME:CET','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','END:STANDARD','END:VTIMEZONE'];
+  const ev=(uid,d,t,dur,sum,desc,al)=>{L.push('BEGIN:VEVENT','UID:'+uid+'@paulina-app-cellreset','DTSTAMP:'+stamp,'DTSTART;TZID=Europe/Warsaw:'+dt(d,t),'DTEND;TZID=Europe/Warsaw:'+dt(d,hm(mins(t)+dur)),'SUMMARY:'+icsEsc(sum),'DESCRIPTION:'+icsEsc(desc));if(al!=null)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(sum),'TRIGGER:-PT'+al+'M','END:VALARM');L.push('END:VEVENT')};
+  let c=0;for(let i=from;i<to;i++){const d=add(START,i),k=key(d),I=info(d);
+    if($('i_meal').checked)MEALS.forEach((m,s)=>{const sp=supp(I,s);ev(k+'-m'+s,d,st.meals[s],30,`${m} · ${TN[I.type].toLowerCase()}`,`Przed: ${sp.b.join(', ')}\nNa talerzu: ${food(I,s)}${sp.a.length?'\nPo 15 min: '+sp.a.join(', '):''}\n${I.title}`,st.alarm);c++});
+    if($('i_tr').checked&&I.train!==REST&&I.train!==WALK){ev(k+'-tr',d,ttime(k),60,I.train,`${I.title} · ${TN[I.type].toLowerCase()}`,30);c++}
+    if($('i_tr').checked)((S.days[k]&&S.days[k].x)||[]).forEach((x,j)=>{ev(k+'-x'+j,d,x.t||'18:00',+x.m||45,x.n,'Twój trening',30);c++});
+    if($('i_eve').checked){const nx=info(add(d,1)),soak=nx&&nx.type==='Z'&&nx.phase===1&&I.type!=='C';const r=S.set.mode==='label'||I.phase===2;
+      if(soak||r){ev(k+'-ev',d,'21:00',10,soak?'Siemię na jutro'+(r?' + Restorate':''):'Restorate na noc',(soak?'Namocz 1 łyżkę siemienia i 1 łyżkę słonecznika w 2 łyżkach wody. ':'')+(r?'Restorate przed snem.':''),0);c++}}
+    if($('i_mea').checked&&d.getDay()===1){ev(k+'-ms',d,'07:30',10,'Pomiar: waga i obwody','Na czczo, po toalecie. Wpisz w PG Plan na Zdrowie → Postępy. Zmierz też ciśnienie.',0);c++}}
+  L.push('END:VCALENDAR');return{txt:L.map(fold).join('\r\n')+'\r\n',c}}
+let dlNs=null,smp=null,smpImg=false;
+$('icsBtn').onclick=async()=>{const {txt,c}=ics();$('icsMsg').textContent='';
+  if(!dlNs){$('icsTxt').hidden=false;$('icsTxt').value=txt;$('icsMsg').textContent='Pobieranie niedostępne w tym widoku – skopiuj tekst, zapisz jako cellreset.ics i zaimportuj.';return}
+  try{await dlNs.save({filename:'CellReset-przypomnienia.ics',data:txt});$('icsMsg').textContent=`Gotowe: ${c} przypomnień. Teraz zaimportuj plik do kalendarza.`}
+  catch(e){$('icsMsg').textContent=e&&e.code==='declined'?'Pobieranie anulowane.':'Nie udało się pobrać pliku – użyj „Kopiuj tekst”.'}};
+$('icsCopy').onclick=async()=>{const {txt}=ics();$('icsTxt').hidden=false;$('icsTxt').value=txt;try{await navigator.clipboard.writeText(txt);$('icsMsg').textContent='Skopiowano. Wklej do pliku cellreset.ics.'}catch(e){$('icsTxt').select();$('icsMsg').textContent='Zaznaczono tekst – skopiuj go ręcznie.'}};
+
+/* ---------- Licznik kalorii ---------- */
+const FOODS=[
+['Pierś z kurczaka',99,21.5,1.3,0,''],['Pierś z indyka',84,19.2,0.7,0,''],['Mięso mielone z indyka',150,18.7,8.3,0,''],['Polędwica wołowa',113,20.1,3.5,0,''],
+['Dorsz',78,17.7,0.7,0,''],['Sandacz',84,19.2,0.7,0,''],['Łosoś',201,19.9,13.6,0,''],['Pstrąg',141,19.9,6.2,0,''],['Tuńczyk świeży',108,23.4,1,0,''],
+['Tuńczyk w sosie własnym (puszka)',105,23.5,0.9,0,''],['Dorada',96,19,2,0,''],['Krewetki',85,20.1,0.5,0,'szt=12'],
+['Jajko',139,12.5,9.7,0.6,'szt=50'],['Białko jaja',48,10.9,0.2,0.7,'szt=33'],['Tofu naturalne',120,13,7,2,''],
+['Jogurt naturalny 2%',60,4.3,2,6.2,'łyżka=20'],['Mleko 2%',50,3.4,2,4.8,'szklanka=250'],['Twaróg chudy',99,19.8,0.5,3.5,''],['Ser feta',264,14.2,21.3,4.1,''],
+['Szpinak',23,2.9,0.4,3.6,'garść=25'],['Brokuł',34,2.8,0.4,6.6,''],['Cukinia',17,1.2,0.3,3.1,'szt=300'],['Ogórek',15,0.7,0.1,3.6,'szt=180'],
+['Sałata',14,1.4,0.2,2.9,'garść=20'],['Rukola',25,2.6,0.7,3.7,'garść=20'],['Jarmuż',49,4.3,0.9,8.8,'garść=25'],['Szparagi',20,2.2,0.1,3.9,''],
+['Fasolka szparagowa',31,1.8,0.2,7,''],['Seler naciowy',16,0.7,0.2,3,'łodyga=40'],['Kalafior',25,1.9,0.3,5,''],['Pieczarki',22,3.1,0.3,3.3,'szt=20'],
+['Pomidor',18,0.9,0.2,3.9,'szt=120'],['Pomidorki koktajlowe',18,0.9,0.2,3.9,'szt=15'],['Papryka czerwona',31,1,0.3,6,'szt=200'],
+['Awokado',160,2,14.7,8.5,'szt=150'],['Cytryna',29,1.1,0.3,9.3,'szt=100'],
+['Olej rzepakowy',884,0,100,0,'łyżka=10;łyżeczka=4'],['Oliwa z oliwek',884,0,100,0,'łyżka=10;łyżeczka=4'],['Olej lniany',884,0,100,0,'łyżka=10;łyżeczka=4'],
+['Olej kokosowy',892,0,99,0,'łyżka=10;łyżeczka=4'],['Ghee',876,0,99.5,0,'łyżka=10;łyżeczka=4'],['Mleczko kokosowe',197,2,21,2.8,'łyżka=15'],
+['Siemię lniane',534,18.3,42.2,28.9,'łyżka=10'],['Pestki słonecznika',584,20.8,51.5,20,'łyżka=10'],['Migdały',579,21.2,49.9,21.6,'garść=30'],['Orzechy włoskie',654,15.2,65.2,13.7,'garść=30'],
+['Kasza gryczana (sucha)',346,13,3,72,'łyżka=15'],['Kasza jaglana (sucha)',378,11,4.2,73,'łyżka=15'],['Komosa ryżowa (sucha)',368,14.1,6.1,64.2,'łyżka=15'],['Ryż brązowy (suchy)',362,7.5,2.7,76,'łyżka=15'],
+['Batat',86,1.6,0.1,20.1,'szt=200'],['Ziemniaki',77,2,0.1,17,'szt=100'],['Chleb żytni razowy',230,6,1.7,45,'kromka=40'],
+['Jabłko',52,0.3,0.2,13.8,'szt=180'],['Borówki',57,0.7,0.3,14.5,'garść=50'],['Hummus',166,7.9,9.6,14.3,'łyżka=20']
+].map(([n,k,p,f,c,u])=>({n,k,p,f,c,u:Object.fromEntries((u||'').split(';').filter(Boolean).map(x=>{const [a,b]=x.split('=');return [a,+b]}))}));
+const SLOTS=MEALS.concat('Przekąski i inne');
+const r0=x=>Math.round(x||0);
+const num=(v,max)=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)&&n>=0?Math.min(n,max):0};
+function dayTot(D){return ((D&&D.f)||[]).reduce((a,e)=>({k:a.k+e.k,p:a.p+e.p,f:a.f+e.f,c:a.c+e.c}),{k:0,p:0,f:0,c:0})}
+function logH(D,s){const L=(D.f||[]).map((e,i)=>[e,i]).filter(([e])=>e.s===s),tot=L.reduce((a,[e])=>a+e.k,0);
+  return `${L.length?`<ul class="fl2">${L.map(([e,i])=>`<li><span>${esc(e.n)}${e.g?` · ${r0(e.g)} g`:''}</span><b>${r0(e.k)} kcal</b><button class="del" data-fdel="${i}" aria-label="Usuń ${esc(e.n)}">✕</button></li>`).join('')}</ul>`:''}<div class="row" style="margin-top:6px"><button class="addf" data-add="${s}">+ Dodaj produkt</button>${L.length?`<span class="muted" style="font-size:14px">razem ${r0(tot)} kcal</span>`:''}</div>`}
+function renderKcal(I,D){const t=dayTot(D),goal=+S.set.kcal||0,F=D.f||[];
+  const n=[0,1,2,3].filter(s=>D.m[s]||F.some(e=>e.s===s)).length+(F.some(e=>e.s===4)?1:0);
+  $('mealCnt').textContent=`Posiłki: ${n} z ${I.type==='C'?'3–5':4}`;
+  const C=2*Math.PI*52,pr=goal?Math.min(1,t.k/goal):0;
+  $('kRing').innerHTML=`<defs><linearGradient id="kGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e489b3"/><stop offset="1" stop-color="#941455"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="12"/>${pr>0?`<circle cx="60" cy="60" r="52" fill="none" stroke="url(#kGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(pr*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/>`:''}`;
+  $('kEat').textContent=r0(t.k)+' kcal';
+  $('kLeft').textContent=goal?(t.k<=goal?`zostało ${r0(goal-t.k)} z ${goal}`:`${r0(t.k-goal)} ponad cel ${goal}`):'Cel możesz ustawić w Ustawieniach.';
+  const kc=t.p*4+t.f*9+t.c*4||1;
+  $('kMac').innerHTML=[['Białko',t.p,4,'var(--plum)'],['Tłuszcze',t.f,9,'var(--ink)'],['Węglowodany',t.c,4,'var(--sage)']].map(([l,g,m,col])=>{const sh=t.k?Math.round(g*m/kc*100):0;
+    return `<div class="mac"><div class="row" style="justify-content:space-between"><span>${l}</span><b>${r0(g)} g · ${sh}%</b></div><div class="bar"><i style="width:${sh}%;background:${col}"></i></div></div>`}).join('');
+  $('kExtra').innerHTML=`<h4 class="lab" style="margin:14px 0 0">Przekąski i inne</h4>`+logH(D,4)}
+function renderKW(){const end=clamp(new Date()),goal=+S.set.kcal||0,rows=[];
+  for(let j=6;j>=0;j--){const d=add(end,-j);if(idx(d)<0)continue;rows.push([d,dayTot(S.days[key(d)]).k])}
+  const mx=Math.max(goal,...rows.map(r=>r[1]),1);
+  $('kWeek').innerHTML=rows.map(([d,k])=>`<div class="kw"><span>${esc(d.toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'numeric'}))}</span><div class="bar" style="height:12px"><i style="width:${Math.round(k/mx*100)}%;background:${goal&&k>goal?'var(--ink)':'var(--plum)'}"></i></div><b>${k?r0(k)+' kcal':'–'}</b></div>`).join('')+(goal?`<p class="muted" style="font-size:13px;margin:6px 0 0">Cel: ${goal} kcal. Ciemny pasek – dzień ponad cel.</p>`:'')}
+
+let fPick=null,fAi=[],fRec=[],fList=[];
+const allFoods=()=>(S.prod||[]).map(p=>({...p,u:{},own:true})).concat(FOODS);
+function recent(){const seen=new Set(),out=[];for(const k of Object.keys(S.days).sort().reverse()){for(const e of [...(S.days[k].f||[])].reverse()){if(!seen.has(e.n)){seen.add(e.n);out.push(e)}if(out.length>=6)return out}}return out}
+function addEntry(e){const D=day(key(sel));(D.f||(D.f=[])).push({s:+$('fdSlot').value,n:String(e.n).slice(0,80),g:num(e.g,5000),k:num(e.k,9000),p:num(e.p,900),f:num(e.f,900),c:num(e.c,900)})}
+function nowSlot(){const now=new Date(),m=now.getHours()*60+now.getMinutes();let s=0;S.set.meals.forEach((t,i)=>{if(mins(t)-60<=m)s=i});return s}
+function ftab(t){document.querySelectorAll('[data-ft]').forEach(b=>b.classList.toggle('on',b.dataset.ft===t));['db','ai','own'].forEach(x=>$('ft-'+x).hidden=x!==t)}
+function openFood(slot,tab,pre){$('fdSlot').innerHTML=SLOTS.map((m,i)=>`<option value="${i}"${i===slot?' selected':''}>${m}</option>`).join('');$('fdDay').textContent=fmt(sel);
+  fPick=null;$('fpick').hidden=true;$('fq').value='';fAi=[];$('faRes').innerHTML='';$('faSt').textContent='';$('fa').value=pre||'';$('faImg').value='';$('onSt').textContent='';
+  $('faImgW').hidden=!(smp&&smpImg);document.querySelector('[data-ft="ai"]').hidden=!smp;
+  ftab(tab==='ai'&&!smp?'db':tab||'db');renderFres();$('fd').showModal()}
+function renderFres(){const q=$('fq').value.trim().toLowerCase();let h='';
+  if(!q){fRec=recent();if(fRec.length)h+=`<p class="lab" style="margin:6px 0 0">Ostatnio dodane – ta sama porcja</p>`+fRec.map((e,i)=>`<button class="fr" type="button" data-rec="${i}"><span>${esc(e.n)}${e.g?`<small>${r0(e.g)} g</small>`:''}</span><b>${r0(e.k)} kcal</b></button>`).join('');
+    h+=`<p class="lab" style="margin:8px 0 0">Produkty</p>`}
+  fList=allFoods().filter(f=>!q||f.n.toLowerCase().includes(q));
+  h+=fList.slice(0,q?40:60).map((f,i)=>`<button class="fr" type="button" data-fi="${i}"><span>${esc(f.n)}<small>${f.own?'własny · ':''}B ${f.p} · T ${f.f} · W ${f.c} g / 100 g</small></span><b>${r0(f.k)} kcal</b></button>`).join('')||'<p class="muted">Nie ma takiego produktu. Dodaj go w zakładce „Własny produkt” albo opisz w „Opisz lub zdjęcie”.</p>';
+  $('fres').innerHTML=h}
+function pickFood(f){fPick=f;$('fpick').hidden=false;$('fpN').textContent=f.n;const us=Object.keys(f.u);
+  $('fpU').innerHTML=['g',...us].map(u=>`<option value="${esc(u)}">${u==='g'?'g':esc(u)+' (≈'+f.u[u]+' g)'}</option>`).join('');
+  $('fpU').value=us[0]||'g';$('fpQ').value=us[0]?1:100;fpCalc();$('fpQ').focus()}
+function fpG(){const u=$('fpU').value;return num($('fpQ').value,5000)*(u==='g'?1:fPick.u[u])}
+function fpCalc(){if(!fPick)return;const g=fpG();$('fpK').innerHTML=`<b>${r0(fPick.k*g/100)} kcal</b> <span class="muted">· ${r0(g)} g</span>`}
+function closeFood(){$('fd').close();save();render()}
+$('fq').oninput=renderFres;$('fpQ').oninput=fpCalc;$('fpU').onchange=fpCalc;$('fpX').onclick=()=>{fPick=null;$('fpick').hidden=true;$('fq').focus()};
+$('fpAdd').onclick=()=>{if(!fPick)return;const g=fpG();if(!g)return;const m=g/100;addEntry({n:fPick.n,g,k:fPick.k*m,p:fPick.p*m,f:fPick.f*m,c:fPick.c*m});closeFood()};
+$('onAdd').onclick=()=>{const n=$('on_n').value.trim();if(!n){$('onSt').textContent='Wpisz nazwę.';return}
+  const p={n:n.slice(0,60),k:num($('on_k').value,900),p:num($('on_p').value,100),f:num($('on_f').value,100),c:num($('on_c').value,100)},g=num($('on_g').value,5000),m=g/100;
+  S.prod=(S.prod||[]).filter(x=>x.n.toLowerCase()!==p.n.toLowerCase()).concat(p);
+  if(g)addEntry({n:p.n,g,k:p.k*m,p:p.p*m,f:p.f*m,c:p.c*m});['on_n','on_k','on_p','on_f','on_c'].forEach(x=>$(x).value='');closeFood()};
+const KCP=`Jesteś dietetykiem. Oszacuj wartości odżywcze posiłku opisanego poniżej (tekst i/lub zdjęcie). Podziel go na produkty. Dla każdego podaj masę porcji w gramach oraz kcal, białko, tłuszcz i węglowodany dla tej porcji, według polskich tabel wartości odżywczych (produkty surowe, chyba że opis mówi inaczej). Gdy ilość nie jest podana, przyjmij typową porcję dla jednej osoby i dopisz do nazwy "(ok.)". Olej, oliwę i inne tłuszcze zawsze licz osobno. Pomiń wodę, sól i przyprawy bez kalorii. Jeśli tekst to przepis na kilka porcji, policz jedną porcję.
+Odpowiedz wyłącznie obiektem JSON: {"items":[{"n":"nazwa po polsku","g":0,"k":0,"p":0,"f":0,"c":0}]}`;
+function renderAi(){const t=fAi.reduce((a,e)=>a+e.k,0);
+  $('faRes').innerHTML=fAi.length?`<ul class="fl2" style="margin-top:10px">${fAi.map((e,i)=>`<li><span>${esc(e.n)} · ${r0(e.g)} g<br><span class="muted" style="font-size:13px">B ${r0(e.p)} · T ${r0(e.f)} · W ${r0(e.c)} g</span></span><b>${r0(e.k)} kcal</b><button class="del" type="button" data-air="${i}" aria-label="Usuń ${esc(e.n)}">✕</button></li>`).join('')}</ul><div class="row" style="margin-top:10px"><button class="btn p" type="button" id="faAdd">Dodaj wszystko · ${r0(t)} kcal</button></div><p class="muted" style="font-size:13px;margin:6px 0 0">To szacunek – przy ważeniu produktów wynik będzie dokładniejszy.</p>`:''}
+$('faGo').onclick=async()=>{const raw=$('fa').value.trim(),img=$('faImg').files[0];if(!raw&&!img){$('faSt').textContent='Opisz posiłek albo dodaj zdjęcie.';return}
+  $('faGo').disabled=true;$('faSt').textContent='Claude liczy…';fAi=[];renderAi();
+  try{const v=await smp.json(KCP+'\n\nPosiłek:\n<<<\n'+raw.slice(0,6000)+'\n>>>',img&&smpImg?{images:[img],modelTier:'default'}:{modelTier:'default'});
+    const it=v&&Array.isArray(v.items)?v.items:[];fAi=it.filter(x=>x&&typeof x.n==='string').slice(0,25).map(x=>({n:x.n.slice(0,80),g:num(x.g,5000),k:num(x.k,9000),p:num(x.p,900),f:num(x.f,900),c:num(x.c,900)}));
+    $('faSt').textContent=fAi.length?'Sprawdź i popraw, jeśli trzeba.':'Nie udało się rozpoznać produktów – spróbuj opisać dokładniej.';renderAi()}
+  catch(e){$('faSt').textContent=e&&e.code==='rate_limited'?'Za dużo prób – spróbuj za chwilę.':'Nie udało się policzyć – skorzystaj z bazy produktów.'}
+  $('faGo').disabled=false};
+
+/* ---------- Lista zakupów ---------- */
+const CATS=[['Suplementy FitLine',/herbaslim|activize|restorate|basics|amino|omega|fitline/],
+ ['Przyprawy i dodatki',/pieprz|\bsól|kurkum|curry|oregano|suszon[ea] zioł|zioła prowansal|majeran|kmin|sos sojow|musztard|ocet|octu|szczypt|ziół prowansal|cynamon|bulion|przypraw/],
+ ['Tłuszcze, nasiona i orzechy',/olej|oliw[ay]|ghee|masło|masła|siemi|pestk|słonecz|migdał|orzech|sezam|nerkow|mleczko kokos/],
+ ['Kasze, ryż i pieczywo',/kasz|ryż(?! kalafior)|ryżu(?! kalafior)|komos|makaron|chleb|bułk|płatk|mąk/],
+ ['Mięso, ryby i jajka',/kurcz|indy|wołow|mięs|dorsz|łoso|sandacz|tuńcz|pstrąg|dorad|krewet|ryb|jaj|białko/],
+ ['Nabiał i tofu',/tofu|jogurt|mlek|mleka|\bser\b|sera|feta|fety|ricott|twaróg|twarog|mozzarel|halloumi|cheddar/],
+ ['Warzywa, owoce i zioła',/szpinak|brokuł|cukini|ogór|sałat|rukol|jarmuż|pomidor|papry|pieczark|szparag|kalafior|czosn|natk|bazyli|mięt|koper|szczypior|cebul|awokad|cytryn|limonk|imbir|seler|fasolk|\bpor\b|batat|ziemniak|marchew|kiełk|kolendr|rozmaryn|tymian|warzyw|grejpfrut|jabłk|borówk|owoc|zieleni/]];
+const shCat=n=>{const l=n.toLowerCase();for(const [c,re] of CATS)if(re.test(l))return c;return 'Inne'};
+function shopAdd(n,from){n=String(n||'').trim().slice(0,120);if(!n)return 0;S.shop=S.shop||[];
+  if(S.shop.some(x=>!x.done&&x.n.toLowerCase()===n.toLowerCase()))return 0;
+  S.shop.push({id:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n,from:from||'',done:0});return 1}
+function renderShop(){const L=S.shop||[],order=CATS.map(c=>c[0]).concat('Inne');
+  const g={};L.forEach(x=>{const c=shCat(x.n);(g[c]||(g[c]=[])).push(x)});
+  $('shL').innerHTML=L.length?order.filter(c=>g[c]).map(c=>`<div class="card"><h3 style="margin-bottom:4px">${esc(c)}</h3>${g[c].sort((a,b)=>a.done-b.done).map(x=>`<div class="shi${x.done?' done':''}"><input type="checkbox" data-sh="${x.id}" id="sh-${x.id}"${x.done?' checked':''}><label for="sh-${x.id}" style="flex:1;min-width:0"><span>${esc(x.n)}</span>${x.from?`<small>${esc(x.from)}</small>`:''}</label><button class="del" data-shdel="${x.id}" aria-label="Usuń ${esc(x.n)}">✕</button></div>`).join('')}</div>`).join(''):'<p class="muted">Lista jest pusta.</p>';
+  const left=L.filter(x=>!x.done).length;$('shMsg').textContent=L.length?`Do kupienia: ${left}`:'';renderProp()}
+$('shF').onsubmit=e=>{e.preventDefault();if(shopAdd($('shI').value)){save()}$('shI').value='';renderShop();$('shI').focus()};
+$('shClr').onclick=()=>{S.shop=(S.shop||[]).filter(x=>!x.done);save();renderShop()};
+function basics(days){let B=0,Z1=0,Z2=0,C=0;days.forEach(d=>{const I=info(d);if(!I)return;if(I.type==='B')B++;else if(I.type==='C')C++;else if(I.phase===1)Z1++;else Z2++});
+  const Z=Z1+Z2,dn=n=>n===1?'1 dzień':n+' dni',a=[];
+  if(B+Z)a.push(`Mięso i ryby na ${dn(B+Z)} (białe i zielone): kurczak, indyk, ryby, krewetki (lub tofu)`,`Jajka – do ${2*(B+Z)} szt. (max 2 dziennie)`);
+  if(Z)a.push(`Zielone warzywa na ${dn(Z)} zielone: szpinak, brokuł, cukinia, ogórek, sałata`,'Olej tłoczony na zimno lub oliwa');
+  if(Z1)a.push(`Siemię lniane – ${Z1} ${Z1===1?'łyżka':'łyżek'}`,`Pestki słonecznika – ${Z1} ${Z1===1?'łyżka':'łyżek'}`,`Mleko na domowy jogurt – ${Z1} ${Z1===1?'porcja':'porcji'} po 100–200 ml`);
+  if(Z2)a.push('Kasza gryczana, jaglana lub komosa (tylko z samymi warzywami)');
+  a.push('Cytryny, czosnek, natka i świeże zioła');
+  if(C)a.push(`Produkty na ${C===1?'dzień czerwony':C+' dni czerwone'}`);
+  if(days.length>=5)a.push('Sprawdź zapas: Herbaslim, Activize, Restorate, Basics');
+  return a}
+let shOff=new Set(),shRV='';
+function shOpts(){const cur=Math.floor(idx(clamp(new Date()))/7);let h='<option value="day">Konkretny dzień</option>';
+  for(let w=0;w*7<TOTAL;w++){const a=w*7,b=Math.min(TOTAL,a+7),d1=add(START,a),d2=add(START,b-1),ph=a<P1?'faza 1':'stabilizacja';
+    h+=`<option value="${a}-${b}"${w===cur?' selected':''}>Tydzień ${w+1} · ${ph} · ${d1.getDate()}.${d1.getMonth()+1}–${d2.getDate()}.${d2.getMonth()+1}</option>`}
+  h+=`<option value="0-${P1}">Cała faza 1 (28 dni)</option><option value="${P1}-${TOTAL}">Cała stabilizacja (90 dni)</option>`;
+  $('shR').innerHTML=h;$('shD').min=key(START);$('shD').max=key(add(START,TOTAL-1));$('shD').value=key(clamp(new Date()))}
+function rangeDays(){const v=$('shR').value;if(v==='day'){const k=$('shD').value;const d=k?pk(k):clamp(new Date());return idx(d)>=0&&idx(d)<TOTAL?[d]:[]}
+  const [a,b]=v.split('-').map(Number);return Array.from({length:b-a},(_,i)=>add(START,a+i))}
+function proposals(days){const m=new Map(),R2=allR();
+  const put=(n,from)=>{const k=n.toLowerCase();const o=m.get(k)||{k,n,c:0,from:new Set()};o.c++;o.from.add(from);m.set(k,o)};
+  let picked=0;days.forEach(d=>{const D=S.days[key(d)];((D&&D.p)||[]).forEach(id=>{const r=id&&R2.find(x=>x.id===id);if(r){picked++;r.i.forEach(l=>put(l,r.n))}})});
+  basics(days).forEach(l=>put(l,'Podstawy programu'));
+  const onList=new Set((S.shop||[]).filter(x=>!x.done).map(x=>x.n.toLowerCase()));
+  return {picked,items:[...m.values()].map(o=>({...o,label:(o.c>1?o.c+'× ':'')+o.n})).filter(o=>!onList.has(o.label.toLowerCase()))}}
+function renderProp(){const v=$('shR').value;if(v!==shRV){shRV=v;shOff=new Set()}$('shDW').hidden=v!=='day';
+  const days=rangeDays();if(!days.length){$('shRI').textContent='Wybierz dzień programu (7.12.2026–3.04.2027).';$('shP').innerHTML='';return}
+  const cnt={B:0,Z:0,C:0};days.forEach(d=>cnt[info(d).type]++);const {picked,items}=proposals(days);
+  $('shRI').textContent=(days.length===1?`${fmt(days[0])}, ${TN[info(days[0]).type].toLowerCase()}. `:`${days.length} dni: białe ${cnt.B}, zielone ${cnt.Z}, czerwone ${cnt.C}. `)+`Wybrane dania: ${picked} z ${days.length*4} posiłków.`;
+  const g={};items.forEach(x=>{const c=shCat(x.n);(g[c]||(g[c]=[])).push(x)});
+  $('shP').innerHTML=items.length?CATS.map(c=>c[0]).concat('Inne').filter(c=>g[c]).map(c=>`<div><h4 class="lab" style="margin:0 0 4px">${esc(c)}</h4>${g[c].map(x=>`<div class="shi"><input type="checkbox" data-pp="${esc(x.k)}" id="pp-${esc(x.k)}"${shOff.has(x.k)?'':' checked'}><label for="pp-${esc(x.k)}" style="flex:1;min-width:0"><span>${esc(x.label)}</span><small>${esc([...x.from].slice(0,3).join(', '))}</small></label></div>`).join('')}</div>`).join(''):'<p class="muted">Wszystko z tego zakresu jest już na Twojej liście.</p>';
+  $('shAddP').disabled=!items.length}
+shOpts();$('shR').onchange=renderProp;$('shD').onchange=renderProp;
+$('shAddP').onclick=()=>{const {items}=proposals(rangeDays());let n=0;items.forEach(x=>{if(!shOff.has(x.k))n+=shopAdd(x.label,[...x.from].slice(0,3).join(', '))});
+  save();renderShop();$('shPM').textContent=n?`Przeniesiono ${n} ${n===1?'pozycję':'pozycji'}.`:'Nic nie zaznaczono.'};
+function poolFor(I,s){const cats=I.type==='B'?['B']:I.type==='C'?null:I.phase===1?(s===0?['base','Z1']:['Z1']):['Z2','Z1','base'];return allR().filter(r=>r.id!=='herba'&&r.id!=='jogd'&&(!cats||cats.includes(r.c)))}
+function pickH(I,D,s){const cur=(D.p||[])[s]||'',pool=poolFor(I,s);const extra=cur&&!pool.some(r=>r.id===cur)?allR().filter(r=>r.id===cur):[];
+  return `<div class="row pick"><label class="lab" for="pk${s}">Co zjem</label><select id="pk${s}" data-pick="${s}"><option value="">– wybierz przepis –</option>${extra.concat(pool).map(r=>`<option value="${esc(r.id)}"${r.id===cur?' selected':''}>${esc(r.n)}</option>`).join('')}</select>${cur?`<a href="#przepisy" data-r="${esc(cur)}">przepis</a>`:''}</div>`}
+$('shCopy').onclick=async()=>{const L=(S.shop||[]).filter(x=>!x.done);if(!L.length){$('shMsg').textContent='Nie ma nic do kupienia.';return}
+  const g={};L.forEach(x=>{const c=shCat(x.n);(g[c]||(g[c]=[])).push(x.n)});
+  const txt='Lista zakupów\n'+CATS.map(c=>c[0]).concat('Inne').filter(c=>g[c]).map(c=>'\n'+c+':\n'+g[c].map(n=>'☐ '+n).join('\n')).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('shMsg').textContent='Skopiowano – wklej w SMS lub notatkę.'}catch(e){$('shMsg').textContent='Nie udało się skopiować w tym widoku.'}};
+
+document.addEventListener('click',e=>{const t=e.target;
+  const a=t.closest('[data-add]');if(a){openFood(+a.dataset.add,'db');return}
+  const fd=t.closest('[data-fdel]');if(fd){const D=day(key(sel));(D.f||[]).splice(+fd.dataset.fdel,1);save();render();return}
+  const ft=t.closest('[data-ft]');if(ft){ftab(ft.dataset.ft);return}
+  const fi=t.closest('[data-fi]');if(fi){pickFood(fList[+fi.dataset.fi]);return}
+  const rc=t.closest('[data-rec]');if(rc){const e2=fRec[+rc.dataset.rec];if(e2){addEntry(e2);closeFood()}return}
+  const ai=t.closest('[data-air]');if(ai){fAi.splice(+ai.dataset.air,1);renderAi();return}
+  if(t.closest('#faAdd')){fAi.forEach(addEntry);closeFood();return}
+  const ea=t.closest('[data-eat]');if(ea){const r=allR().find(x=>x.id===ea.dataset.eat);if(r)openFood(nowSlot(),'ai',`${r.n} – 1 porcja.\nSkładniki:\n${r.i.join('\n')}`);return}
+  const sh=t.closest('[data-shop]');if(sh){const r=allR().find(x=>x.id===sh.dataset.shop);if(r){const n=r.i.reduce((s,x)=>s+shopAdd(x,r.n),0);save();sh.textContent=n?`Dodano ${n} ✓`:'Już na liście ✓'}return}
+  const sd=t.closest('[data-shdel]');if(sd){S.shop=(S.shop||[]).filter(x=>x.id!==sd.dataset.shdel);save();renderShop();return}});
+
+
+/* ---------- Czcionki marki wgrane na urządzeniu ---------- */
+const FK='pa-fonts-v1';
+function fontsGet(){try{return JSON.parse(localStorage.getItem(FK))||{}}catch(e){return {}}}
+async function fontApply(k,data){try{const f=new FontFace('PA '+k.toUpperCase(),'url('+data+')',{weight:'100 900'});await f.load();document.fonts.add(f);return true}catch(e){return false}}
+function foInfo(){const F=fontsGet();const n=['h1','h2','h3'].filter(k=>F[k]).map(k=>k.toUpperCase());$('foSt').textContent=n.length?'Wgrane: '+n.join(', '):''}
+Object.entries(fontsGet()).forEach(([k,v])=>{if(/^h[123]$/.test(k)&&typeof v==='string')fontApply(k,v)});foInfo();
+['h1','h2','h3'].forEach(k=>{$('fo_'+k).onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>1500000){$('foSt').textContent='Plik jest za duży (maks. 1,5 MB).';return}
+  const rd=new FileReader();rd.onload=async()=>{const ok=await fontApply(k,rd.result);if(!ok){$('foSt').textContent='Nie udało się odczytać czcionki.';return}
+    const F=fontsGet();F[k]=rd.result;try{localStorage.setItem(FK,JSON.stringify(F));foInfo()}catch(err){$('foSt').textContent='Czcionka działa, ale nie zmieściła się w pamięci urządzenia.'}};rd.readAsDataURL(f)}});
+$('foClr').onclick=()=>{try{localStorage.removeItem(FK)}catch(e){}$('foSt').textContent='Usunięto – odśwież stronę.'};
+
+go();
+(async()=>{try{for(let i=0;i<40&&!window.claude;i++)await new Promise(r=>setTimeout(r,100));if(!window.claude)return;
+  let us;[dlNs,db,us,smp]=await Promise.all([window.claude.use('downloads'),window.claude.use('db'),window.claude.use('user'),window.claude.use('sample')]);
+  if(smp){try{smpImg=!!(await smp.limits()).images}catch(e){}$('aiRow').hidden=false;$('imgWrap').hidden=!smpImg}const uid=us&&await us.id();if(!db||!uid)return;
+  dref=db.doc('data/users/'+uid+'/state');$('syncInfo').textContent='Synchronizacja między urządzeniami włączona.';
+  dref.onSnapshot(sn=>{if(!sn.exists){if(S.updated)push();return}if(sn.metadata.hasPendingWrites)return;const d=sn.data();
+    if(d&&d.u>S.updated){try{const n=JSON.parse(d.s);if(n&&n.v===1){S=n;S.set={...DEF.set,...S.set};try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}render()}}catch(e){}}else if(d&&d.u<S.updated)push()},()=>{$('syncInfo').textContent='Zapis na tym urządzeniu.'})}catch(e){}})();
+}
+</script>
+</body>
+</html>

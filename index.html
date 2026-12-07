@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#941455">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PG Zdrowie">
 <title>PG · Plan na Zdrowie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Figtree:wght@700;800&family=Archivo:wght@700;800&family=Lexend:wght@400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap">
@@ -166,6 +173,7 @@ dialog#fd::backdrop{background:rgba(0,0,0,.45)}
 </style>
 <main>
 <section class="view wrap" id="v-dzis" aria-label="Plan dnia">
+  <div class="note row" id="loginBar" hidden style="justify-content:space-between"><span>Zaloguj się kontem Google, żeby mieć te same dane na telefonie i komputerze.</span><button class="btn p" id="inBtn2" type="button">Zaloguj przez Google</button></div>
   <div class="ribbon" id="ribbon"></div>
   <div class="grid">
     <div class="card">
@@ -403,6 +411,9 @@ ol.steps{padding-left:20px;margin:8px 0 0}
     <div class="card">
       <h3>Dane</h3>
       <p class="muted" id="syncInfo" style="margin:6px 0 10px">Zapis na tym urządzeniu.</p>
+      <div id="acct"></div>
+      <div class="row" style="margin:0 0 8px"><button class="btn" id="expBtn" type="button">Zapisz kopię danych</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Wczytaj kopię<input type="file" id="impF" accept=".json,application/json" hidden></label></div>
+      <p class="muted" id="expMsg" style="margin:0 0 10px;font-size:14px">Plik z kopią przeniesie Twoje wpisy do drugiej wersji aplikacji.</p>
       <button class="btn" id="resetBtn">Wyczyść odhaczenia, licznik i pomiary</button>
       <p class="muted" id="resetMsg" style="margin:8px 0 0"></p>
     </div>
@@ -513,6 +524,9 @@ dialog#fd::backdrop{background:rgba(40,10,25,.35);backdrop-filter:blur(6px);-web
 @media(max-width:600px){.meta{grid-template-columns:1fr auto}.meta .mid{display:none}.hero{border-radius:24px}.mono{font-size:62px}.lname{font-size:15px}.hero>div{padding:18px}.shapes{min-height:130px}.tabs a{padding:0 14px}:root{--r:20px}}
 @media (prefers-reduced-motion:reduce){.rc:hover{transform:none}}
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 {
 const START=new Date(2026,11,7),TOTAL=118,P1=28;
@@ -727,6 +741,10 @@ $('xF').onsubmit=e=>{e.preventDefault();const n=$('xN').value.trim();if(!n)retur
 document.addEventListener('click',e=>{const c=e.target.closest('[data-xc]');if(c){const x=(day(key(sel)).x||[])[+c.dataset.xc];if(x){x.d=x.d?0:1;save();render()}return}
   const dx=e.target.closest('[data-xdel]');if(dx){const D=day(key(sel));(D.x||[]).splice(+dx.dataset.xdel,1);save();render()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(b){calMode=b.dataset.cm;renderCal()}});
+$('expBtn').onclick=async()=>{const data=JSON.stringify(S),fn='PG-dane-'+key(new Date())+'.json';
+  if(dlNs){try{await dlNs.save({filename:fn,data});$('expMsg').textContent='Zapisano plik '+fn+'.'}catch(e){$('expMsg').textContent=e&&e.code==='declined'?'Anulowano.':'Nie udało się zapisać pliku.'}}
+  else{try{await navigator.clipboard.writeText(data);$('expMsg').textContent='Skopiowano dane do schowka.'}catch(e){$('expMsg').textContent='Nie udało się zapisać kopii w tym widoku.'}}};
+$('impF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=JSON.parse(await f.text());if(!n||n.v!==1||typeof n.days!=='object')throw 0;S=n;S.set={...DEF.set,...S.set};save();render();$('expMsg').textContent='Wczytano dane z pliku.'}catch(err){$('expMsg').textContent='To nie jest plik z danymi PG.'}e.target.value=''};
 $('okBtn').onclick=()=>{const D=day(key(sel));D.ok=D.ok?0:1;save();render()};
 $('trTime').onchange=e=>{const D=day(key(sel));D.tt=e.target.value||undefined;save()};
 $('trReset').onclick=()=>{delete day(key(sel)).tt;save();renderDay()};
@@ -954,12 +972,26 @@ Object.entries(fontsGet()).forEach(([k,v])=>{if(/^h[123]$/.test(k)&&typeof v==='
 $('foClr').onclick=()=>{try{localStorage.removeItem(FK)}catch(e){}$('foSt').textContent='Usunięto – odśwież stronę.'};
 
 go();
-(async()=>{try{for(let i=0;i<40&&!window.claude;i++)await new Promise(r=>setTimeout(r,100));if(!window.claude)return;
-  let us;[dlNs,db,us,smp]=await Promise.all([window.claude.use('downloads'),window.claude.use('db'),window.claude.use('user'),window.claude.use('sample')]);
-  if(smp){try{smpImg=!!(await smp.limits()).images}catch(e){}$('aiRow').hidden=false;$('imgWrap').hidden=!smpImg}const uid=us&&await us.id();if(!db||!uid)return;
-  dref=db.doc('data/users/'+uid+'/state');$('syncInfo').textContent='Synchronizacja między urządzeniami włączona.';
-  dref.onSnapshot(sn=>{if(!sn.exists){if(S.updated)push();return}if(sn.metadata.hasPendingWrites)return;const d=sn.data();
-    if(d&&d.u>S.updated){try{const n=JSON.parse(d.s);if(n&&n.v===1){S=n;S.set={...DEF.set,...S.set};try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}render()}}catch(e){}}else if(d&&d.u<S.updated)push()},()=>{$('syncInfo').textContent='Zapis na tym urządzeniu.'})}catch(e){}})();
+const FB_CFG={"apiKey":"AIzaSyCU9WZnKVvrQKEsEXXEPr95CAhms2XXxNM","authDomain":"pg-plan-na-zdrowie.firebaseapp.com","projectId":"pg-plan-na-zdrowie","storageBucket":"pg-plan-na-zdrowie.firebasestorage.app","messagingSenderId":"911771965519","appId":"1:911771965519:web:dc71653b6407a9d42d723a"};
+dlNs={save:async({filename,data})=>{const bl=new Blob([data],{type:/\.ics$/.test(filename)?'text/calendar':'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}};
+let fbAuth=null;
+async function signIn(){const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+  try{await fbAuth.signInWithPopup(p)}catch(e){const c=e&&e.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
+    if(/popup-blocked|operation-not-supported|web-storage-unsupported/.test(c)){try{await fbAuth.signInWithRedirect(p)}catch(e2){$('syncInfo').textContent='Nie udało się zalogować ('+(e2.code||'błąd')+').'}}
+    else $('syncInfo').textContent='Nie udało się zalogować ('+(c||'błąd')+').'}}
+function renderAcct(u){const el=$('acct');if(!fbAuth){el.innerHTML='';return}
+  el.innerHTML=u?`<p style="margin:0 0 8px">Zalogowana: <b>${esc(u.email||u.displayName||'')}</b></p><div class="row" style="margin-bottom:10px"><button class="btn" id="outBtn" type="button">Wyloguj</button></div>`:`<div class="row" style="margin-bottom:10px"><button class="btn p" id="inBtn" type="button">Zaloguj przez Google</button></div>`;
+  if($('inBtn'))$('inBtn').onclick=signIn;if($('outBtn'))$('outBtn').onclick=()=>fbAuth.signOut();$('loginBar').hidden=!!u}
+$('inBtn2').onclick=()=>fbAuth&&signIn();
+(()=>{try{if(!window.firebase)return;firebase.initializeApp(FB_CFG);fbAuth=firebase.auth();const fs=firebase.firestore();let unsub=null;
+  fbAuth.getRedirectResult().catch(e=>{if(e&&e.code)$('syncInfo').textContent='Nie udało się zalogować ('+e.code+').'});
+  fbAuth.onAuthStateChanged(u=>{renderAcct(u);if(unsub){unsub();unsub=null}
+    if(!u){dref=null;$('syncInfo').textContent='Zapis na tym urządzeniu. Zaloguj się, żeby mieć te same dane na telefonie i komputerze.';return}
+    const ref=fs.collection('users').doc(u.uid);dref={set:o=>ref.set(o)};$('syncInfo').textContent='Synchronizacja między urządzeniami włączona.';
+    unsub=ref.onSnapshot(sn=>{if(!sn.exists){if(S.updated)push();return}if(sn.metadata.hasPendingWrites)return;const d=sn.data();
+      if(d&&d.u>S.updated){try{const n=JSON.parse(d.s);if(n&&n.v===1){S=n;S.set={...DEF.set,...S.set};try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}render()}}catch(e){}}else if(d&&d.u<S.updated)push()},
+      ()=>{$('syncInfo').textContent='Synchronizacja chwilowo niedostępna – zapis na tym urządzeniu.'})})}catch(e){}})();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
 </body>

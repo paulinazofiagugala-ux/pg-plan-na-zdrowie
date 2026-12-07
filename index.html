@@ -150,7 +150,19 @@ input,select{min-height:44px;font-size:16px;border:1.5px solid var(--line);borde
 .fl2{list-style:none;margin:6px 0 0;padding:0;font-size:15px}
 .fl2 li{display:flex;gap:8px;align-items:center;border-top:1px dashed var(--line);padding:2px 0}.fl2 li span{flex:1;min-width:0}
 .xf{display:grid;gap:8px;margin-top:10px}.xf input{width:100%}.xf .row input{width:auto}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;padding:2px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mhead .mt{display:block;font-family:var(--h3);font-weight:600;font-size:17px;line-height:1.2}.mhead .msum{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.car{flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .2s}
+.meal.open .car{transform:rotate(-135deg);margin-bottom:-4px}.mdet{padding-top:6px}
+.tl li.meal{align-items:center}.tl li.meal.open{align-items:start}
+.swbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+#swList .chip{margin:4px 6px 0 0}
+.cd.swd .n::before{content:"↔ ";font-size:12px}
+.slh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.shi.dn span{text-decoration:line-through;color:var(--muted)}
 .pick{margin-top:8px}.pick select{flex:1;max-width:100%;min-width:0}.pick a{color:var(--plumink);font-weight:700;font-size:14px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}a.btn.p{color:#fff}
+.btn.dis{opacity:.5}
 .addf{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px dashed var(--plumink);background:transparent;color:var(--plumink);font-weight:700;cursor:pointer}
 dialog#fd{width:min(560px,94vw);max-height:90vh;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:18px}
 dialog#fd::backdrop{background:rgba(0,0,0,.45)}
@@ -178,6 +190,8 @@ dialog#fd::backdrop{background:rgba(0,0,0,.45)}
   <div class="grid">
     <div class="card">
       <div class="dayband"><span class="pill" id="dType">Dzień biały</span><span class="muted" id="dDate"></span></div>
+      <div class="swbar"><button class="btn mini" id="swBtn" type="button" aria-expanded="false">Zamień dzień</button><span class="muted" id="swInfo" style="font-size:14px"></span></div>
+      <div id="swList" hidden style="margin:0 0 12px"></div>
       <div class="okbar"><button class="okbtn" id="okBtn" aria-pressed="false">Odhacz dzień jako udany</button><span class="score muted" id="score"></span></div>
       <div class="note" id="dNote" hidden></div>
       <p class="rules" id="dRules"></p>
@@ -305,17 +319,22 @@ th{font-family:var(--h3);font-weight:600;font-size:13px;color:var(--muted)}
 
 <section class="view wrap" id="v-zakupy" aria-label="Lista zakupów">
   <h2>Lista zakupów</h2>
-  <p class="muted" style="margin:4px 0 16px">Wybierz zakres. Lista do sprawdzenia tworzy się sama z dań wybranych w Planie dnia („Co zjem”) i z podstaw programu na te dni. Odznacz to, co masz w domu, i przenieś resztę na listę.</p>
-  <div class="card" style="margin-bottom:20px">
-    <div class="row" style="align-items:end"><label class="fl" style="flex:1;min-width:220px">Zakres<select id="shR"></select></label><label class="fl" id="shDW" hidden>Dzień<input type="date" id="shD"></label></div>
-    <p class="muted" id="shRI" style="margin:10px 0 0"></p>
-    <div class="shgrid" id="shP" style="margin-top:12px"></div>
-    <div class="row" style="margin-top:12px"><button class="btn p" id="shAddP" type="button">Przenieś zaznaczone na listę</button><span class="muted" id="shPM"></span></div>
+  <div class="seg" role="group" aria-label="Rodzaj listy" style="margin:12px 0 16px"><button type="button" data-sl="auto" class="on" aria-pressed="true">Z wybranych dań</button><button type="button" data-sl="own" aria-pressed="false">Moja lista</button></div>
+  <div id="slAuto">
+    <p class="muted" style="margin:0 0 12px">Tworzy się sama z dań wybranych w Planie dnia („Co zjem”) i z podstaw programu na te dni. Odhacz to, co masz albo już kupiłaś.</p>
+    <div class="card">
+      <div class="row" style="align-items:end"><label class="fl" style="flex:1;min-width:220px">Zakres<select id="shR"></select></label><label class="fl" id="shDW" hidden>Dzień<input type="date" id="shD"></label></div>
+      <p class="muted" id="shRI" style="margin:10px 0 0"></p>
+      <div class="shgrid" id="shP" style="margin-top:12px"></div>
+      <div class="slh"><a class="btn p" id="auWa" target="_blank" rel="noopener">Wyślij WhatsAppem</a><button class="btn" id="auSh" type="button" hidden>Udostępnij</button><button class="btn" id="auDl" type="button">Pobierz</button><button class="btn" id="auCp" type="button">Kopiuj</button><button class="btn" id="auClr" type="button">Wyczyść odhaczenia</button><span class="muted" id="auMsg"></span></div>
+    </div>
   </div>
-  <h3 style="margin-bottom:10px">Moja lista</h3>
-  <form class="row" id="shF"><input id="shI" placeholder="Dopisz produkt, np. pierś z indyka 600 g" maxlength="120" aria-label="Produkt" style="flex:1;min-width:200px"><button class="btn p" type="submit">Dodaj</button></form>
-  <div class="row" style="margin:12px 0 16px"><button class="btn" id="shCopy">Kopiuj listę</button><button class="btn" id="shClr">Usuń kupione</button><span class="muted" id="shMsg"></span></div>
-  <div class="shgrid" id="shL"></div>
+  <div id="slOwn" hidden>
+    <p class="muted" style="margin:0 0 12px">Twoja lista – wpisuj, co chcesz. Trafiają tu też składniki z przycisku „Do listy zakupów” przy przepisie.</p>
+    <form class="row" id="shF"><input id="shI" placeholder="Dopisz produkt, np. pierś z indyka 600 g" maxlength="120" aria-label="Produkt" style="flex:1;min-width:200px"><button class="btn p" type="submit">Dodaj</button></form>
+    <div class="slh" style="margin-bottom:16px"><a class="btn p" id="owWa" target="_blank" rel="noopener">Wyślij WhatsAppem</a><button class="btn" id="owSh" type="button" hidden>Udostępnij</button><button class="btn" id="owDl" type="button">Pobierz</button><button class="btn" id="shCopy" type="button">Kopiuj</button><button class="btn" id="shClr" type="button">Usuń kupione</button><span class="muted" id="shMsg"></span></div>
+    <div class="shgrid" id="shL"></div>
+  </div>
 </section>
 <section class="view wrap" id="v-postepy" aria-label="Postępy">
   <h2>Postępy</h2>
@@ -565,7 +584,7 @@ const OM_START=56,OM=[
  [[0,'BODYBALANCE #106 · 45 min'],[3,'BODYATTACK #128 lub LOW IMPACT Cardio #05 · 20–30 min'],[4,'BODYPUMP #132 lub LES MILLS CORE #58 · 30–55 min']],
  [[0,'LES MILLS YOGA #03 Hatha lub LES MILLS PILATES #06 · 55 min'],[4,'LES MILLS SPRINT #41 lub LES MILLS GRIT #53 Cardio · 30–55 min'],[6,'BODYCOMBAT #99 lub RPM #106 · 30–55 min']],
  [[0,'BODYBALANCE #102 · 45 min'],[3,'LES MILLS SHAPES #10 Slider lub STRENGTH DEVELOPMENT #15 · 30–55 min'],[4,'BODYATTACK #127 lub BODYSTEP #140 · 30–55 min']]];
-function info(d){const I=info0(d);if(!I)return I;const run=I.train===RUN;
+function info(d){const I=info0(d);if(!I)return I;const sw=S&&S.sw&&S.sw[key(d)];if(sw&&sw!==I.type){I.orig=I.type;I.type=sw;I.sw=1}const run=I.train===RUN;
   const f=I.i-FF_START;if(f>=0&&f<FF.length){const w=FF[f];I.lm=`Fast Fit Challenge, dzień ${f+1}`;I.train=w?w+' · Fast Fit dzień '+(f+1)+(run?' + '+RUN:''):(run?RUN:REST);return I}
   const o=I.i-OM_START;if(o>=0&&o<OM.length*7){const wk=Math.floor(o/7),e=OM[wk].find(x=>x[0]===o%7);I.lm=`Optimal Mix for Longevity, tydzień ${wk+1}`+(e&&(e[0]===0||e[0]===4)?' (możesz zrobić go też dzień później)':'');
     I.train=e?e[1]+' · Optimal Mix tydz. '+(wk+1)+(run?' + '+RUN:''):(run?RUN:REST)}
@@ -645,7 +664,7 @@ function day(k){return S.days[k]||(S.days[k]={m:[0,0,0,0],t:0,w:0})}
 
 const today=new Date();
 const clamp=d=>{const i=idx(d);return i<0?new Date(START):i>=TOTAL?add(START,TOTAL-1):new Date(d.getFullYear(),d.getMonth(),d.getDate())};
-let sel=clamp(today),view='dzis',rf='all',hlR=null,calMode='open';
+let sel=clamp(today),view='dzis',rf='all',hlR=null,calMode='open';const mOpen=new Set();
 
 function supp(I,slot){const lab=S.set.mode==='label',p1=I.phase===1;
   if(lab){if(slot===0)return{b:['Herbaslim 250 ml','1 miarka Activize','1 saszetka Basics','3 kaps. ProShape Amino'],a:[]};
@@ -674,7 +693,8 @@ function renderDay(){const I=info(sel),k=key(sel),D=day(k),st=S.set;
   const past=Math.min(TOTAL,Math.max(0,idx(new Date())+1)),okN=Object.entries(S.days).filter(([kk,v])=>v.ok&&idx(pk(kk))<Math.max(past,1)+0&&idx(pk(kk))>=0).length;
   $('score').textContent=past?`Udane dni: ${okN} z ${past}`:'';
   const n=NOTES[k];$('dNote').hidden=!n;$('dNote').textContent=n||'';$('dRules').textContent=RULES[I.type];
-  const items=MEALS.map((m,s)=>{const sp=supp(I,s);return{t:st.meals[s],h:`<li><span class="tm">${esc(st.meals[s])}</span><div><h3>${m}</h3><p><span class="lab">Przed (${esc(st.alarm)} min):</span> ${esc(sp.b.join(' · '))}</p><p><span class="lab">Na talerzu:</span> ${esc(food(I,s))}</p>${sp.a.length?`<p><span class="lab">Po 15 min:</span> ${esc(sp.a.join(' · '))}</p>`:''}${pickH(I,D,s)}${logH(D,s)}</div><button class="chk${D.m[s]?' on':''}" data-m="${s}" aria-pressed="${!!D.m[s]}" aria-label="Odhacz: ${m}">${D.m[s]?'✓':''}</button></li>`}});
+  const items=MEALS.map((m,s)=>{const sp=supp(I,s),op=mOpen.has(k+'|'+s),pr=(D.p||[])[s],rr=pr&&allR().find(r=>r.id===pr),kc=(D.f||[]).filter(e=>e.s===s).reduce((a,e)=>a+e.k,0),sum=[rr&&rr.n,kc?Math.round(kc)+' kcal':''].filter(Boolean).join(' · ');
+    return{t:st.meals[s],h:`<li class="meal${op?' open':''}"><span class="tm">${esc(st.meals[s])}</span><div><button class="mhead" type="button" data-mo="${s}" aria-expanded="${op}"><span><span class="mt">${m}</span><span class="msum">${esc(sum||'Kliknij, żeby zobaczyć szczegóły')}</span></span><span class="car" aria-hidden="true"></span></button><div class="mdet"${op?'':' hidden'}><p><span class="lab">Przed (${esc(st.alarm)} min):</span> ${esc(sp.b.join(' · '))}</p><p><span class="lab">Na talerzu:</span> ${esc(food(I,s))}</p>${sp.a.length?`<p><span class="lab">Po 15 min:</span> ${esc(sp.a.join(' · '))}</p>`:''}${pickH(I,D,s)}${logH(D,s)}</div></div><button class="chk${D.m[s]?' on':''}" data-m="${s}" aria-pressed="${!!D.m[s]}" aria-label="Odhacz: ${m}">${D.m[s]?'✓':''}</button></li>`}});
   if(I.train!==REST){const tt=ttime(k),ext=S.set.mode==='label'?'Po treningu opcjonalnie 3 kaps. Amino.':(I.phase===2?'Activize przed, 3 kaps. Amino po treningu.':'');
     items.push({t:I.train===WALK?'—':tt,h:`<li class="li-tr"><span class="tm">${I.train===WALK?'☀':esc(tt)}</span><div><h3>${esc(I.train)}</h3><p class="muted">${I.train===WALK?'Tydzień 1: bez sportu, spokojny spacer.':esc((I.lm&&I.train!==RUN?`Les Mills+ → plan ${I.lm}. `:'')+(I.lm&&I.type==='B'&&/ATTACK|COMBAT/.test(I.train)?'Dzień biały – ćwicz spokojniej albo wybierz krótszy BODYBALANCE. ':'')+(ext||'Trening w dzień '+TN[I.type].toLowerCase().replace('dzień ','')+'.'))}</p></div><button class="chk${D.t?' on':''}" data-t="1" aria-pressed="${!!D.t}" aria-label="Odhacz trening">${D.t?'✓':''}</button></li>`})}
   (D.x||[]).forEach((x,j)=>items.push({t:x.t||'18:00',h:`<li class="li-tr"><span class="tm">${esc(x.t||'18:00')}</span><div><h3>${esc(x.n)}</h3><p class="muted">Twój trening · ${esc(x.m||45)} min</p></div><button class="chk${x.d?' on':''}" data-xc="${j}" aria-pressed="${!!x.d}" aria-label="Odhacz: ${esc(x.n)}">${x.d?'✓':''}</button></li>`}));
@@ -683,7 +703,7 @@ function renderDay(){const I=info(sel),k=key(sel),D=day(k),st=S.set;
   items.sort((a,b)=>(a.t==='—'?-1:mins(a.t))-(b.t==='—'?-1:mins(b.t)));$('tl').innerHTML=items.map(x=>x.h).join('');
   const kg=lastKg(),L=Math.round(kg*0.4)/10,g=Math.ceil(L*4);$('wInfo').textContent=`Cel: ok. ${L.toFixed(1).replace('.',',')} l (400 ml na 10 kg). Herbaslim się liczy.`;
   $('glasses').innerHTML=Array.from({length:g},(_,i)=>`<button class="gl${i<D.w?' on':''}" data-g="${i}" aria-label="Szklanka ${i+1}"></button>`).join('')+`<span class="muted" style="align-self:center">${D.w} × 250 ml</span>`;
-  renderKcal(I,D);$('trName').textContent=I.train;$('trTime').value=ttime(k);$('trTime').disabled=I.train===REST||I.train===WALK;
+  renderSwap(I,k);renderKcal(I,D);$('trName').textContent=I.train;$('trTime').value=ttime(k);$('trTime').disabled=I.train===REST||I.train===WALK;
   const cats=I.type==='B'?['B']:I.type==='C'?['C']:I.phase===1?['base','Z1']:['Z2','Z1'];const pool=allR().filter(r=>cats.includes(r.c));
   const pick=[0,1,2].map(j=>pool[(I.i*3+j)%pool.length]).filter((r,j,a)=>a.indexOf(r)===j);
   $('sug').innerHTML=pick.map(r=>`<a href="#przepisy" data-r="${r.id}">${esc(r.n)}<br><span class="muted" style="font-weight:400;font-size:14px">${esc(r.m)}</span></a>`).join('')}
@@ -691,7 +711,7 @@ function renderCal(){let h=['pon','wt','śr','czw','pt','sob','nd'].map(x=>`<div
   for(let i=0;i<TOTAL;i++){const d=add(START,i),k=key(d),I=info(d),wd=(d.getDay()+6)%7;
     if(d.getMonth()!==lastM){lastM=d.getMonth();h+=`<h3 class="mh">${esc(d.toLocaleDateString('pl-PL',{month:'long',year:'numeric'}))}</h3>`;for(let j=0;j<wd;j++)h+='<div></div>'}
     const dd=S.days[k],ok=dd&&dd.ok,td=dd&&(dd.t||(dd.x||[]).some(x=>x.d)),done=!ok&&dd&&dd.m.every(Boolean),tr=I.train===REST?'':I.train.split(' ·')[0];
-    h+=`<button class="cd ${I.type}${k===key(sel)?' sel':''}${done?' done':''}${ok?' ok':''}" data-k="${k}" aria-label="${esc(fmt(d)+', '+TN[I.type]+(ok?', dzień udany':'')+(td?', trening zrobiony':''))}"><span class="n">${d.getDate()}</span><span class="t">${esc(tr)}${dd&&dd.x&&dd.x.length?` +${dd.x.length}`:''}</span>${td?`<span class="tk"><span class="l">trening ✓</span><span class="s">T✓</span></span>`:''}${NOTES[k]?`<span class="t">★</span>`:''}</button>`}
+    h+=`<button class="cd ${I.type}${I.sw?' swd':''}${k===key(sel)?' sel':''}${done?' done':''}${ok?' ok':''}" data-k="${k}" aria-label="${esc(fmt(d)+', '+TN[I.type]+(ok?', dzień udany':'')+(td?', trening zrobiony':''))}"><span class="n">${d.getDate()}</span><span class="t">${esc(tr)}${dd&&dd.x&&dd.x.length?` +${dd.x.length}`:''}</span>${td?`<span class="tk"><span class="l">trening ✓</span><span class="s">T✓</span></span>`:''}${NOTES[k]?`<span class="t">★</span>`:''}</button>`}
   $('cal').innerHTML=h;$('cal').classList.toggle('mode',calMode!=='open');
   const past=Math.max(1,Math.min(TOTAL,idx(new Date())+1)),okN=Object.entries(S.days).filter(([kk,v])=>v.ok&&idx(pk(kk))>=0&&idx(pk(kk))<past).length,tN=Object.entries(S.days).filter(([kk,v])=>(v.t||(v.x||[]).some(x=>x.d))&&idx(pk(kk))>=0&&idx(pk(kk))<TOTAL).length;
   $('cmSum').textContent=(calMode==='ok'?'Kliknij dzień, by oznaczyć go jako udany (albo cofnąć). ':calMode==='t'?'Kliknij dzień, by odhaczyć trening (albo cofnąć). ':'')+`Udane dni: ${okN} z ${past} · zrobione treningi: ${tN}`;
@@ -745,6 +765,21 @@ $('expBtn').onclick=async()=>{const data=JSON.stringify(S),fn='PG-dane-'+key(new
   if(dlNs){try{await dlNs.save({filename:fn,data});$('expMsg').textContent='Zapisano plik '+fn+'.'}catch(e){$('expMsg').textContent=e&&e.code==='declined'?'Anulowano.':'Nie udało się zapisać pliku.'}}
   else{try{await navigator.clipboard.writeText(data);$('expMsg').textContent='Skopiowano dane do schowka.'}catch(e){$('expMsg').textContent='Nie udało się zapisać kopii w tym widoku.'}}};
 $('impF').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const n=JSON.parse(await f.text());if(!n||n.v!==1||typeof n.days!=='object')throw 0;S=n;S.set={...DEF.set,...S.set};save();render();$('expMsg').textContent='Wczytano dane z pliku.'}catch(err){$('expMsg').textContent='To nie jest plik z danymi PG.'}e.target.value=''};
+let swOpen=false;
+const sd=d=>d.toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'numeric'});
+function renderSwap(I,k){const w=Math.floor(I.i/7),c=[];for(let j=w*7;j<Math.min(TOTAL,w*7+7);j++){if(j===I.i)continue;const d=add(START,j),J=info(d);if(J.phase===I.phase&&J.type!==I.type)c.push([d,J])}
+  const anySw=[...Array(7)].some((_,j)=>{const d=add(START,w*7+j);return idx(d)<TOTAL&&S.sw&&S.sw[key(d)]});
+  $('swInfo').textContent=I.sw?`Zamieniony – w planie był ${TN[I.orig].toLowerCase()}.`:'';
+  $('swBtn').hidden=!c.length&&!anySw;$('swBtn').setAttribute('aria-expanded',String(swOpen));
+  $('swList').hidden=!swOpen;
+  $('swList').innerHTML=`<p class="muted" style="margin:0;font-size:14px">Zamieniasz typ dnia z innym dniem tego samego tygodnia i etapu – liczba dni białych, zielonych i czerwonych w tygodniu się nie zmienia. Treningi zostają na swoich dniach.</p>`+(c.length?c.map(([d,J])=>`<button class="chip" type="button" data-swto="${key(d)}">${esc(sd(d))} · ${esc(TN[J.type].toLowerCase())}</button>`).join(''):'<p class="muted" style="margin:6px 0 0">W tym tygodniu nie ma dnia innego typu do zamiany.</p>')+(anySw?`<div style="margin-top:8px"><button class="btn mini" type="button" data-swreset="${w}">Przywróć plan tego tygodnia</button></div>`:'')}
+function doSwap(a,b){const ta=info(pk(a)).type,tb=info(pk(b)).type;S.sw=S.sw||{};S.sw[a]=tb;S.sw[b]=ta;
+  [a,b].forEach(x=>{if(S.sw[x]===info0(pk(x)).type)delete S.sw[x]});swOpen=false;save();render()}
+$('swBtn').onclick=()=>{swOpen=!swOpen;renderDay()};
+document.addEventListener('click',e=>{const t=e.target;
+  const mo=t.closest('[data-mo]');if(mo){const id=key(sel)+'|'+mo.dataset.mo;if(mOpen.has(id))mOpen.delete(id);else mOpen.add(id);renderDay();return}
+  const st=t.closest('[data-swto]');if(st){doSwap(key(sel),st.dataset.swto);return}
+  const sr=t.closest('[data-swreset]');if(sr){const w=+sr.dataset.swreset;for(let j=w*7;j<w*7+7;j++)if(S.sw)delete S.sw[key(add(START,j))];swOpen=false;save();render()}});
 $('okBtn').onclick=()=>{const D=day(key(sel));D.ok=D.ok?0:1;save();render()};
 $('trTime').onchange=e=>{const D=day(key(sel));D.tt=e.target.value||undefined;save()};
 $('trReset').onclick=()=>{delete day(key(sel)).tt;save();renderDay()};
@@ -753,7 +788,7 @@ document.addEventListener('change',e=>{const t=e.target;if(/^mt\d$/.test(t.id)&&
   else if(t.id==='alarm'){S.set.alarm=+t.value;save()}else if(t.id==='trDef'&&t.value){S.set.train=t.value;save()}
   else if(t.name==='mode'){S.set.mode=t.value;save();renderSet()}
   else if(t.id==='kGoal'){S.set.kcal=Math.max(0,Math.min(5000,Math.round(+t.value)||0));save()}
-  else if(t.dataset&&t.dataset.pp){if(t.checked)shOff.delete(t.dataset.pp);else shOff.add(t.dataset.pp)}
+  else if(t.dataset&&t.dataset.pa){S.ad=S.ad||{};const kk=rk()+'|'+t.dataset.pa;if(t.checked)S.ad[kk]=1;else delete S.ad[kk];save();renderProp()}
   else if(t.dataset&&t.dataset.pick!==undefined){const D=day(key(sel));D.p=D.p||['','','',''];D.p[+t.dataset.pick]=t.value;save();renderDay()}
   else if(t.dataset&&t.dataset.sh){const it=(S.shop||[]).find(x=>x.id===t.dataset.sh);if(it){it.done=t.checked?1:0;save();renderShop()}}});
 $('m_d').value=key(clamp(new Date()));
@@ -902,7 +937,7 @@ function shopAdd(n,from){n=String(n||'').trim().slice(0,120);if(!n)return 0;S.sh
 function renderShop(){const L=S.shop||[],order=CATS.map(c=>c[0]).concat('Inne');
   const g={};L.forEach(x=>{const c=shCat(x.n);(g[c]||(g[c]=[])).push(x)});
   $('shL').innerHTML=L.length?order.filter(c=>g[c]).map(c=>`<div class="card"><h3 style="margin-bottom:4px">${esc(c)}</h3>${g[c].sort((a,b)=>a.done-b.done).map(x=>`<div class="shi${x.done?' done':''}"><input type="checkbox" data-sh="${x.id}" id="sh-${x.id}"${x.done?' checked':''}><label for="sh-${x.id}" style="flex:1;min-width:0"><span>${esc(x.n)}</span>${x.from?`<small>${esc(x.from)}</small>`:''}</label><button class="del" data-shdel="${x.id}" aria-label="Usuń ${esc(x.n)}">✕</button></div>`).join('')}</div>`).join(''):'<p class="muted">Lista jest pusta.</p>';
-  const left=L.filter(x=>!x.done).length;$('shMsg').textContent=L.length?`Do kupienia: ${left}`:'';renderProp()}
+  const left=L.filter(x=>!x.done).length;$('shMsg').textContent=L.length?`Do kupienia: ${left}`:'';shTabs();renderProp()}
 $('shF').onsubmit=e=>{e.preventDefault();if(shopAdd($('shI').value)){save()}$('shI').value='';renderShop();$('shI').focus()};
 $('shClr').onclick=()=>{S.shop=(S.shop||[]).filter(x=>!x.done);save();renderShop()};
 function basics(days){let B=0,Z1=0,Z2=0,C=0;days.forEach(d=>{const I=info(d);if(!I)return;if(I.type==='B')B++;else if(I.type==='C')C++;else if(I.phase===1)Z1++;else Z2++});
@@ -927,25 +962,39 @@ function proposals(days){const m=new Map(),R2=allR();
   const put=(n,from)=>{const k=n.toLowerCase();const o=m.get(k)||{k,n,c:0,from:new Set()};o.c++;o.from.add(from);m.set(k,o)};
   let picked=0;days.forEach(d=>{const D=S.days[key(d)];((D&&D.p)||[]).forEach(id=>{const r=id&&R2.find(x=>x.id===id);if(r){picked++;r.i.forEach(l=>put(l,r.n))}})});
   basics(days).forEach(l=>put(l,'Podstawy programu'));
-  const onList=new Set((S.shop||[]).filter(x=>!x.done).map(x=>x.n.toLowerCase()));
-  return {picked,items:[...m.values()].map(o=>({...o,label:(o.c>1?o.c+'× ':'')+o.n})).filter(o=>!onList.has(o.label.toLowerCase()))}}
-function renderProp(){const v=$('shR').value;if(v!==shRV){shRV=v;shOff=new Set()}$('shDW').hidden=v!=='day';
-  const days=rangeDays();if(!days.length){$('shRI').textContent='Wybierz dzień programu (7.12.2026–3.04.2027).';$('shP').innerHTML='';return}
+  return {picked,items:[...m.values()].map(o=>({...o,label:(o.c>1?o.c+'× ':'')+o.n}))}}
+const rk=()=>{const v=$('shR').value;return v==='day'?'d'+$('shD').value:v};
+const adOn=k=>!!(S.ad&&S.ad[rk()+'|'+k]);
+function shText(title,items){const g={};items.forEach(n=>{const c=shCat(n);(g[c]||(g[c]=[])).push(n)});
+  return title+'\n'+CATS.map(c=>c[0]).concat('Inne').filter(c=>g[c]).map(c=>'\n'+c+':\n'+g[c].map(n=>'☐ '+n).join('\n')).join('\n')}
+function autoText(){const days=rangeDays();if(!days.length)return '';const it=proposals(days).items.filter(x=>!adOn(x.k)).map(x=>x.label);if(!it.length)return '';
+  const o=$('shR').selectedOptions[0];return shText('Lista zakupów – '+($('shR').value==='day'?fmt(days[0]):o.textContent),it)}
+function ownText(){const it=(S.shop||[]).filter(x=>!x.done).map(x=>x.n);return it.length?shText('Moja lista zakupów',it):''}
+const canShare=!!navigator.share&&window.top===window;
+function setShare(waId,shId,txt){const a=$(waId);a.href=txt?'https://wa.me/?text='+encodeURIComponent(txt):'#';a.classList.toggle('dis',!txt);a.setAttribute('aria-disabled',String(!txt));$(shId).hidden=!canShare}
+async function shDl(txt,msgId,name){if(!txt){$(msgId).textContent='Lista jest pusta.';return}const fn=name+'-'+key(new Date())+'.txt';
+  if(dlNs){try{await dlNs.save({filename:fn,data:txt});$(msgId).textContent='Zapisano plik '+fn+'.'}catch(e){$(msgId).textContent=e&&e.code==='declined'?'Anulowano.':'Nie udało się pobrać pliku.'}}else $(msgId).textContent='Pobieranie niedostępne – użyj „Kopiuj”.'}
+async function shCp(txt,msgId){if(!txt){$(msgId).textContent='Lista jest pusta.';return}try{await navigator.clipboard.writeText(txt);$(msgId).textContent='Skopiowano.'}catch(e){$(msgId).textContent='Nie udało się skopiować.'}}
+async function shShare(txt,msgId){if(!txt){$(msgId).textContent='Lista jest pusta.';return}try{await navigator.share({title:'Lista zakupów',text:txt})}catch(e){}}
+let shTab='auto';
+function renderProp(){$('shDW').hidden=$('shR').value!=='day';
+  const days=rangeDays();if(!days.length){$('shRI').textContent='Wybierz dzień programu (7.12.2026–3.04.2027).';$('shP').innerHTML='';setShare('auWa','auSh','');return}
   const cnt={B:0,Z:0,C:0};days.forEach(d=>cnt[info(d).type]++);const {picked,items}=proposals(days);
   $('shRI').textContent=(days.length===1?`${fmt(days[0])}, ${TN[info(days[0]).type].toLowerCase()}. `:`${days.length} dni: białe ${cnt.B}, zielone ${cnt.Z}, czerwone ${cnt.C}. `)+`Wybrane dania: ${picked} z ${days.length*4} posiłków.`;
   const g={};items.forEach(x=>{const c=shCat(x.n);(g[c]||(g[c]=[])).push(x)});
-  $('shP').innerHTML=items.length?CATS.map(c=>c[0]).concat('Inne').filter(c=>g[c]).map(c=>`<div><h4 class="lab" style="margin:0 0 4px">${esc(c)}</h4>${g[c].map(x=>`<div class="shi"><input type="checkbox" data-pp="${esc(x.k)}" id="pp-${esc(x.k)}"${shOff.has(x.k)?'':' checked'}><label for="pp-${esc(x.k)}" style="flex:1;min-width:0"><span>${esc(x.label)}</span><small>${esc([...x.from].slice(0,3).join(', '))}</small></label></div>`).join('')}</div>`).join(''):'<p class="muted">Wszystko z tego zakresu jest już na Twojej liście.</p>';
-  $('shAddP').disabled=!items.length}
+  $('shP').innerHTML=items.length?CATS.map(c=>c[0]).concat('Inne').filter(c=>g[c]).map(c=>`<div><h4 class="lab" style="margin:0 0 4px">${esc(c)}</h4>${g[c].sort((a,b)=>adOn(a.k)-adOn(b.k)).map(x=>`<div class="shi${adOn(x.k)?' dn':''}"><input type="checkbox" data-pa="${esc(x.k)}" id="pa-${esc(x.k)}"${adOn(x.k)?' checked':''}><label for="pa-${esc(x.k)}" style="flex:1;min-width:0"><span>${esc(x.label)}</span><small>${esc([...x.from].slice(0,3).join(', '))}</small></label></div>`).join('')}</div>`).join(''):'<p class="muted">Brak pozycji – wybierz dania w Planie dnia.</p>';
+  setShare('auWa','auSh',autoText());setShare('owWa','owSh',ownText())}
+function shTabs(){document.querySelectorAll('[data-sl]').forEach(b=>{const on=b.dataset.sl===shTab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});$('slAuto').hidden=shTab!=='auto';$('slOwn').hidden=shTab!=='own'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sl]');if(b){shTab=b.dataset.sl;shTabs();return}
+  const w=e.target.closest('#auWa,#owWa');if(w&&w.classList.contains('dis')){e.preventDefault();$(w.id==='auWa'?'auMsg':'shMsg').textContent='Lista jest pusta.'}});
+$('auDl').onclick=()=>shDl(autoText(),'auMsg','lista-zakupow');$('auCp').onclick=()=>shCp(autoText(),'auMsg');$('auSh').onclick=()=>shShare(autoText(),'auMsg');
+$('owDl').onclick=()=>shDl(ownText(),'shMsg','moja-lista');$('owSh').onclick=()=>shShare(ownText(),'shMsg');
+$('auClr').onclick=()=>{const p=rk()+'|';if(S.ad)Object.keys(S.ad).forEach(k=>{if(k.startsWith(p))delete S.ad[k]});save();renderProp()};
 shOpts();$('shR').onchange=renderProp;$('shD').onchange=renderProp;
-$('shAddP').onclick=()=>{const {items}=proposals(rangeDays());let n=0;items.forEach(x=>{if(!shOff.has(x.k))n+=shopAdd(x.label,[...x.from].slice(0,3).join(', '))});
-  save();renderShop();$('shPM').textContent=n?`Przeniesiono ${n} ${n===1?'pozycję':'pozycji'}.`:'Nic nie zaznaczono.'};
 function poolFor(I,s){const cats=I.type==='B'?['B']:I.type==='C'?null:I.phase===1?(s===0?['base','Z1']:['Z1']):['Z2','Z1','base'];return allR().filter(r=>r.id!=='herba'&&r.id!=='jogd'&&(!cats||cats.includes(r.c)))}
 function pickH(I,D,s){const cur=(D.p||[])[s]||'',pool=poolFor(I,s);const extra=cur&&!pool.some(r=>r.id===cur)?allR().filter(r=>r.id===cur):[];
-  return `<div class="row pick"><label class="lab" for="pk${s}">Co zjem</label><select id="pk${s}" data-pick="${s}"><option value="">– wybierz przepis –</option>${extra.concat(pool).map(r=>`<option value="${esc(r.id)}"${r.id===cur?' selected':''}>${esc(r.n)}</option>`).join('')}</select>${cur?`<a href="#przepisy" data-r="${esc(cur)}">przepis</a>`:''}</div>`}
-$('shCopy').onclick=async()=>{const L=(S.shop||[]).filter(x=>!x.done);if(!L.length){$('shMsg').textContent='Nie ma nic do kupienia.';return}
-  const g={};L.forEach(x=>{const c=shCat(x.n);(g[c]||(g[c]=[])).push(x.n)});
-  const txt='Lista zakupów\n'+CATS.map(c=>c[0]).concat('Inne').filter(c=>g[c]).map(c=>'\n'+c+':\n'+g[c].map(n=>'☐ '+n).join('\n')).join('\n');
-  try{await navigator.clipboard.writeText(txt);$('shMsg').textContent='Skopiowano – wklej w SMS lub notatkę.'}catch(e){$('shMsg').textContent='Nie udało się skopiować w tym widoku.'}};
+  return `<div class="row pick"><label class="lab" for="pk${s}">Co zjem</label><select id="pk${s}" data-pick="${s}"><option value="">– wybierz przepis –</option>${extra.concat(pool).map(r=>`<option value="${esc(r.id)}"${r.id===cur?' selected':''}>${esc(r.n)}</option>`).join('')}</select>${cur?`<a href="#przepisy" data-r="${esc(cur)}">przepis</a>`:''}${extra.length?'<span class="muted" style="font-size:13px;flex-basis:100%">To danie nie pasuje do tego typu dnia – wybierz inne.</span>':''}</div>`}
+$('shCopy').onclick=()=>shCp(ownText(),'shMsg');
 
 document.addEventListener('click',e=>{const t=e.target;
   const a=t.closest('[data-add]');if(a){openFood(+a.dataset.add,'db');return}
@@ -973,7 +1022,7 @@ $('foClr').onclick=()=>{try{localStorage.removeItem(FK)}catch(e){}$('foSt').text
 
 go();
 const FB_CFG={"apiKey":"AIzaSyCU9WZnKVvrQKEsEXXEPr95CAhms2XXxNM","authDomain":"pg-plan-na-zdrowie.firebaseapp.com","projectId":"pg-plan-na-zdrowie","storageBucket":"pg-plan-na-zdrowie.firebasestorage.app","messagingSenderId":"911771965519","appId":"1:911771965519:web:dc71653b6407a9d42d723a"};
-dlNs={save:async({filename,data})=>{const bl=new Blob([data],{type:/\.ics$/.test(filename)?'text/calendar':'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}};
+dlNs={save:async({filename,data})=>{const bl=new Blob([data],{type:/\.ics$/.test(filename)?'text/calendar':/\.txt$/.test(filename)?'text/plain;charset=utf-8':'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}};
 let fbAuth=null;
 async function signIn(){const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await fbAuth.signInWithPopup(p)}catch(e){const c=e&&e.code||'';if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return;
